@@ -153,8 +153,10 @@ def legenda(t):   # título de figura/quadro/tabela, acima
     return par(t, style="Normal", align=WD_ALIGN_PARAGRAPH.CENTER, size=10, ls=1.0,
                before=6, after=4, keep_next=True)
 
-def fonte(t):     # fonte, abaixo
-    return par(t, style="Normal", align=WD_ALIGN_PARAGRAPH.CENTER, size=10, ls=1.0, after=12)
+def fonte(t):     # fonte, abaixo (não se divide entre páginas)
+    p = par(t, style="Normal", align=WD_ALIGN_PARAGRAPH.CENTER, size=10, ls=1.0, after=12)
+    p.paragraph_format.keep_together = True
+    return p
 
 def borda(cell, lados):
     tcPr = cell._tc.get_or_add_tcPr()
@@ -191,7 +193,7 @@ def tabela(linhas, tipo):
             p.paragraph_format.line_spacing = 1.0
             if tipo == "Tabela" and j > (1 if len(cab) == 6 else 0): p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             r = p.add_run(v); r.font.name = TNR; r.font.size = Pt(10); r.bold = (i == 0)
-            if i < len(dados): p.paragraph_format.keep_with_next = True
+            p.paragraph_format.keep_with_next = True   # inclusive a última linha: mantém a tabela junto da fonte
             c.width = Cm(larg[j])
             if tipo == "Quadro":
                 borda(c, ("top", "left", "bottom", "right"))
