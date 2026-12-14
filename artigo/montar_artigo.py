@@ -69,6 +69,15 @@ def runs(p, texto, size=None, color=None, italic_all=False, bold_all=False):
             elif parte:
                 runs(p, parte, size, color, italic_all, bold_all)
         return p
+    if re.search(r"https?://", texto) and not getattr(runs, "_em_link", False):
+        for parte in re.split(r"(https?://[^\s)\]]+[^\s)\].,;])", texto):
+            if re.match(r"https?://", parte):
+                _hiperlink(p, parte, size)
+            elif parte:
+                runs._em_link = True
+                runs(p, parte, size, color, italic_all, bold_all)
+                runs._em_link = False
+        return p
     for tok in re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*)", texto):
         if not tok:
             continue
@@ -83,6 +92,23 @@ def runs(p, texto, size=None, color=None, italic_all=False, bold_all=False):
         if i or italic_all: r.italic = True
         if color is not None: r.font.color.rgb = color
     return p
+
+def _hiperlink(p, url, size=None):
+    """Endereço da web clicável no Word e no PDF (azul, sublinhado)."""
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+    rid = p.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    h = OxmlElement("w:hyperlink"); h.set(qn("r:id"), rid)
+    r = OxmlElement("w:r"); rp = OxmlElement("w:rPr")
+    f = OxmlElement("w:rFonts")
+    for a in ("w:ascii", "w:hAnsi", "w:cs"): f.set(qn(a), TNR)
+    rp.append(f)
+    c = OxmlElement("w:color"); c.set(qn("w:val"), "1F4E8C"); rp.append(c)
+    u = OxmlElement("w:u"); u.set(qn("w:val"), "single"); rp.append(u)
+    if size:
+        sz = OxmlElement("w:sz"); sz.set(qn("w:val"), str(int(size * 2))); rp.append(sz)
+    r.append(rp)
+    t = OxmlElement("w:t"); t.text = url; t.set(qn("xml:space"), "preserve"); r.append(t)
+    h.append(r); p._p.append(h)
 
 def par(texto="", style="Texto", align=None, size=None, ls=None, after=None, before=None, fi=None,
         color=None, italic=False, keep_next=False):
