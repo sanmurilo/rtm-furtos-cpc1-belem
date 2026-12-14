@@ -410,10 +410,10 @@ while i < n:
     if s.startswith("[") and s.endswith("]") and len(s) < 200:
         par(s, color=VERMELHO, italic=True)
     else:
-        p = par(s)
+        p = par(s); s_ = s
         k = i + 1
         while k < n and not lines[k].strip(): k += 1
-        if k < n and lines[k].startswith("```latex"):      # parágrafo que apresenta a equação fica com ela
+        if k < n and lines[k].startswith("```latex") and len(s_) < 450:   # parágrafo curto que apresenta a equação fica com ela (longos podem se dividir)
             p.paragraph_format.keep_with_next = True
     i += 1
 
