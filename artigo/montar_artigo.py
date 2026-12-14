@@ -353,10 +353,11 @@ while i < n:
         runs(p, rot, size=14, bold_all=True); nivel(p, 0); p.paragraph_format.keep_with_next = True
         p = par(style="Normal", align=WD_ALIGN_PARAGRAPH.JUSTIFY, ls=1.0, before=0, after=0)
         runs(p, texto, size=11)                 # resumo em 11 pt, espaço simples (modelo)
-        par(kw, style="Normal", align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=11, ls=1.0, after=0)
+        pkw = par(kw, style="Normal", align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=11, ls=1.0, after=0)
         i = j + 1
         if rot == "ABSTRACT":
-            pb = d.add_paragraph(style="Normal"); pb.add_run().add_break(WD_BREAK.PAGE)
+            # quebra de página no fim das keywords (sem parágrafo vazio, que gerava página em branco)
+            pkw.add_run().add_break(WD_BREAK.PAGE)
             estado = "corpo"
         continue
     if ln.startswith("# REFERÊNCIAS"):
