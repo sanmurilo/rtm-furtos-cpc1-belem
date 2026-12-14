@@ -92,14 +92,14 @@ HTML = r"""<!DOCTYPE html>
 const D = __DADOS__;
 const mapa = L.map("mapa", {preferCanvas: true}).fitBounds(D.limites);
 const base = {
-  "Mapa claro (CARTO)": L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-      {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO'}),
   "OpenStreetMap": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}),
+  "Mapa claro (Esri)": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      {maxZoom: 16, attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"}),
   "Satélite (Esri)": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       {maxZoom: 19, attribution: "Tiles &copy; Esri"})
 };
-base["Mapa claro (CARTO)"].addTo(mapa);
+base["OpenStreetMap"].addTo(mapa);
 
 // ---------------- camadas
 const risco = L.imageOverlay(D.png_risco, D.limites, {opacity: 0.85, interactive: false}).addTo(mapa);
