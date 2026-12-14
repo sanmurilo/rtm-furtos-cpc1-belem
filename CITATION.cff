@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Se usar estes scripts ou dados, cite o repositório e o artigo."
+title: "Risk Terrain Modeling aplicado aos furtos na área do CPC I, Belém (PA): scripts, dados e mapa interativo"
+authors:
+  - family-names: "Rodrigues"
+    given-names: "Murilo Santiago Vale"
+version: "1.0"
+date-released: "2026-12-14"
+repository-code: "https://github.com/sanmurilo/rtm-furtos-cpc1-belem"
+url: "https://sanmurilo.github.io/rtm-furtos-cpc1-belem/"
+license: MIT
+keywords:
+  - Risk Terrain Modeling
+  - análise criminal
+  - furto
+  - Belém
+  - estudo de simulação
+# doi: "10.5281/zenodo.XXXXXXX"   (preencher depois de publicar no Zenodo)

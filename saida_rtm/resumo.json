@@ -1,0 +1,216 @@
+{
+  "bairros": 27,
+  "area_km2": 96.7,
+  "celulas": 38687,
+  "furtos_treino": 18244,
+  "furtos_validacao": 9052,
+  "corredores": {
+    "buffer_m": 100,
+    "area_km2": 4.0,
+    "pct_area": 4.1,
+    "fatores": [
+      {
+        "fator": "Parada de ônibus",
+        "real": true,
+        "na_faixa": 79,
+        "total": 327,
+        "pct": 24.2,
+        "concentracao": 5.8
+      },
+      {
+        "fator": "Bar (em polos)",
+        "real": true,
+        "na_faixa": 18,
+        "total": 284,
+        "pct": 6.3,
+        "concentracao": 1.5
+      },
+      {
+        "fator": "Farmácia",
+        "real": true,
+        "na_faixa": 9,
+        "total": 64,
+        "pct": 14.1,
+        "concentracao": 3.4
+      },
+      {
+        "fator": "Escola",
+        "real": true,
+        "na_faixa": 15,
+        "total": 89,
+        "pct": 16.9,
+        "concentracao": 4.1
+      },
+      {
+        "fator": "Agência bancária",
+        "real": true,
+        "na_faixa": 17,
+        "total": 49,
+        "pct": 34.7,
+        "concentracao": 8.4
+      },
+      {
+        "fator": "Feira/mercado",
+        "real": true,
+        "na_faixa": 3,
+        "total": 18,
+        "pct": 16.7,
+        "concentracao": 4.0
+      },
+      {
+        "fator": "Trecho mal iluminado",
+        "real": false,
+        "na_faixa": 1,
+        "total": 114,
+        "pct": 0.9,
+        "concentracao": 0.2
+      },
+      {
+        "fator": "Praça",
+        "real": true,
+        "na_faixa": 3,
+        "total": 31,
+        "pct": 9.7,
+        "concentracao": 2.3
+      }
+    ],
+    "pct_celulas_top10_na_faixa": 17.2,
+    "pct_furtos_validacao_na_faixa": 8.8
+  },
+  "efeito_simulado": {
+    "Parada de ônibus": {
+      "raio_m": 100,
+      "RRV": 2.59
+    },
+    "Bar": {
+      "raio_m": 200,
+      "RRV": 1.73
+    },
+    "Trecho mal iluminado": {
+      "raio_m": 100,
+      "RRV": 1.49
+    },
+    "Feira/mercado": {
+      "raio_m": 250,
+      "RRV": 1.42
+    },
+    "Farmácia": {
+      "raio_m": 100,
+      "RRV": 1.28
+    }
+  },
+  "lasso_manteve": [
+    "Parada de ônibus",
+    "Bar",
+    "Farmácia",
+    "Escola",
+    "Agência bancária",
+    "Feira/mercado",
+    "Trecho mal iluminado"
+  ],
+  "no_terreno": [
+    "Parada de ônibus",
+    "Bar",
+    "Farmácia",
+    "Feira/mercado",
+    "Trecho mal iluminado"
+  ],
+  "fora_do_terreno": [
+    "Escola",
+    "Agência bancária",
+    "Praça"
+  ],
+  "tabela": [
+    {
+      "fator": "Parada de ônibus",
+      "operacionalizacao": "até 100 m",
+      "raio_m": 100,
+      "beta": 0.947349497352836,
+      "ep": 0.019367674916753345,
+      "p_valor": 0.0,
+      "RRV": 2.58,
+      "IC95": "2,48–2,68",
+      "p": "< 0,001",
+      "entra_no_terreno": true
+    },
+    {
+      "fator": "Bar",
+      "operacionalizacao": "até 200 m de um polo (3+ bares)",
+      "raio_m": 200,
+      "beta": 0.5579938773367502,
+      "ep": 0.020280118261933648,
+      "p_valor": 1.1830760287768419e-166,
+      "RRV": 1.75,
+      "IC95": "1,68–1,82",
+      "p": "< 0,001",
+      "entra_no_terreno": true
+    },
+    {
+      "fator": "Feira/mercado",
+      "operacionalizacao": "até 250 m",
+      "raio_m": 250,
+      "beta": 0.384073325124797,
+      "ep": 0.02974683721894777,
+      "p_valor": 3.8817671076410683e-38,
+      "RRV": 1.47,
+      "IC95": "1,39–1,56",
+      "p": "< 0,001",
+      "entra_no_terreno": true
+    },
+    {
+      "fator": "Trecho mal iluminado",
+      "operacionalizacao": "até 100 m",
+      "raio_m": 100,
+      "beta": 0.33542200525092875,
+      "ep": 0.05499608577330036,
+      "p_valor": 1.0672341042690151e-09,
+      "RRV": 1.4,
+      "IC95": "1,26–1,56",
+      "p": "< 0,001",
+      "entra_no_terreno": true
+    },
+    {
+      "fator": "Farmácia",
+      "operacionalizacao": "até 100 m",
+      "raio_m": 100,
+      "beta": 0.27412883058302956,
+      "ep": 0.034312660203331166,
+      "p_valor": 1.3587739018607088e-15,
+      "RRV": 1.32,
+      "IC95": "1,23–1,41",
+      "p": "< 0,001",
+      "entra_no_terreno": true
+    },
+    {
+      "fator": "Escola",
+      "operacionalizacao": "até 250 m",
+      "raio_m": 250,
+      "beta": -0.009338784086908587,
+      "ep": 0.019594332087763226,
+      "p_valor": 0.6336424248299737,
+      "RRV": 0.99,
+      "IC95": "0,95–1,03",
+      "p": "0,634",
+      "entra_no_terreno": false
+    },
+    {
+      "fator": "Agência bancária",
+      "operacionalizacao": "até 300 m",
+      "raio_m": 300,
+      "beta": -0.019106986320210448,
+      "ep": 0.02241665269082416,
+      "p_valor": 0.39401609032266305,
+      "RRV": 0.98,
+      "IC95": "0,94–1,03",
+      "p": "0,394",
+      "entra_no_terreno": false
+    }
+  ],
+  "captura_top10_rtm_%": 28.6,
+  "PAI_rtm": 2.86,
+  "captura_top10_kde_%": 24.8,
+  "captura_top10_rtm_mais_bairro_%": 30.2,
+  "monte_carlo_p": 0.001,
+  "monte_carlo_media_acaso_%": 10.0,
+  "rrs_max": 8.65
+}

@@ -1,0 +1,140 @@
+{
+  "n_sementes": 100,
+  "fatores": [
+    {
+      "fator": "Parada de ônibus",
+      "efeito_real": true,
+      "RRV_verdadeiro": 2.59,
+      "raio_verdadeiro_m": 100,
+      "pct_no_terreno": 100.0,
+      "pct_mantido_lasso": 100.0,
+      "RRV_mediana": 2.5832865846989375,
+      "RRV_p05": 2.510460177056571,
+      "RRV_p95": 2.6502031219344286,
+      "pct_IC95_cobre_verdadeiro": 98.0,
+      "pct_raio_correto": 100.0,
+      "raio_mais_comum_m": 100
+    },
+    {
+      "fator": "Bar",
+      "efeito_real": true,
+      "RRV_verdadeiro": 1.73,
+      "raio_verdadeiro_m": 200,
+      "pct_no_terreno": 100.0,
+      "pct_mantido_lasso": 100.0,
+      "RRV_mediana": 1.7422862117293354,
+      "RRV_p05": 1.6962306742850735,
+      "RRV_p95": 1.7891180713444759,
+      "pct_IC95_cobre_verdadeiro": 98.0,
+      "pct_raio_correto": 100.0,
+      "raio_mais_comum_m": 200
+    },
+    {
+      "fator": "Trecho mal iluminado",
+      "efeito_real": true,
+      "RRV_verdadeiro": 1.49,
+      "raio_verdadeiro_m": 100,
+      "pct_no_terreno": 100.0,
+      "pct_mantido_lasso": 100.0,
+      "RRV_mediana": 1.4789696484675958,
+      "RRV_p05": 1.3367582179700335,
+      "RRV_p95": 1.6010942622517779,
+      "pct_IC95_cobre_verdadeiro": 95.0,
+      "pct_raio_correto": 98.0,
+      "raio_mais_comum_m": 100
+    },
+    {
+      "fator": "Feira/mercado",
+      "efeito_real": true,
+      "RRV_verdadeiro": 1.42,
+      "raio_verdadeiro_m": 250,
+      "pct_no_terreno": 100.0,
+      "pct_mantido_lasso": 100.0,
+      "RRV_mediana": 1.4221292963992678,
+      "RRV_p05": 1.3504245164617779,
+      "RRV_p95": 1.4985395625366023,
+      "pct_IC95_cobre_verdadeiro": 93.0,
+      "pct_raio_correto": 100.0,
+      "raio_mais_comum_m": 250
+    },
+    {
+      "fator": "Farmácia",
+      "efeito_real": true,
+      "RRV_verdadeiro": 1.28,
+      "raio_verdadeiro_m": 100,
+      "pct_no_terreno": 100.0,
+      "pct_mantido_lasso": 100.0,
+      "RRV_mediana": 1.2862783933237445,
+      "RRV_p05": 1.2056741858221847,
+      "RRV_p95": 1.3598915610443674,
+      "pct_IC95_cobre_verdadeiro": 91.0,
+      "pct_raio_correto": 100.0,
+      "raio_mais_comum_m": 100
+    },
+    {
+      "fator": "Praça",
+      "efeito_real": false,
+      "RRV_verdadeiro": 1.0,
+      "raio_verdadeiro_m": null,
+      "pct_no_terreno": 16.0,
+      "pct_mantido_lasso": 41.0,
+      "RRV_mediana": 1.0745596090668907,
+      "RRV_p05": 0.805135499512891,
+      "RRV_p95": 1.1275949838857833,
+      "pct_IC95_cobre_verdadeiro": 60.97560975609756,
+      "pct_raio_correto": null,
+      "raio_mais_comum_m": 100
+    },
+    {
+      "fator": "Escola",
+      "efeito_real": false,
+      "RRV_verdadeiro": 1.0,
+      "raio_verdadeiro_m": null,
+      "pct_no_terreno": 9.0,
+      "pct_mantido_lasso": 65.0,
+      "RRV_mediana": 1.0173633176828212,
+      "RRV_p05": 0.9752374797208931,
+      "RRV_p95": 1.0598713590903237,
+      "pct_IC95_cobre_verdadeiro": 86.15384615384616,
+      "pct_raio_correto": null,
+      "raio_mais_comum_m": 300
+    },
+    {
+      "fator": "Agência bancária",
+      "efeito_real": false,
+      "RRV_verdadeiro": 1.0,
+      "raio_verdadeiro_m": null,
+      "pct_no_terreno": 6.0,
+      "pct_mantido_lasso": 53.0,
+      "RRV_mediana": 1.0320166492917058,
+      "RRV_p05": 0.9835236679222401,
+      "RRV_p95": 1.0644362456229226,
+      "pct_IC95_cobre_verdadeiro": 88.67924528301887,
+      "pct_raio_correto": null,
+      "raio_mais_comum_m": 150
+    }
+  ],
+  "captura_top10_rtm_%": {
+    "media": 28.778000000000002,
+    "p05": 27.9,
+    "p95": 29.605
+  },
+  "captura_top10_kde_%": {
+    "media": 25.643999999999995,
+    "p05": 24.895,
+    "p95": 26.404999999999998
+  },
+  "captura_top10_rtm_mais_bairro_%": {
+    "media": 30.268999999999995,
+    "p05": 29.6,
+    "p95": 31.0
+  },
+  "PAI_rtm": {
+    "media": 2.8777999999999997,
+    "p05": 2.79,
+    "p95": 2.9605
+  },
+  "pct_rtm_supera_kde": 100.0,
+  "pct_monte_carlo_p_menor_0_05": 100.0,
+  "pct_terreno_exato": 73.0
+}

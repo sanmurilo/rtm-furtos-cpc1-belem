@@ -1,0 +1,65 @@
+osm_id,tipo,lat,lon,nome,tag
+505204983,node,-1.4479866,-48.4867199,Pague Menos,amenity=pharmacy
+505204984,node,-1.4478228,-48.4877322,Farmalíder,amenity=pharmacy
+505204992,node,-1.4440528,-48.4901893,Extrafarma,amenity=pharmacy
+505204994,node,-1.4458235000000002,-48.4875838,Grupo de 3 farmácias: Drogaria Maxi Popular / Drogasil / Extrafarma,agrupado_100m
+1762281458,node,-1.4303593,-48.4853209,Drogaria BigBen,amenity=pharmacy
+2409230111,node,-1.4292816,-48.4853036,Farmácia Pague Menos,amenity=pharmacy
+2793283276,node,-1.43083415,-48.46256365,Grupo de 2 farmácias: Pague Menos / Extrafarma,agrupado_100m
+3608200643,node,-1.45885,-48.4910643,Drogasil,amenity=pharmacy
+3608431325,node,-1.4542011000000001,-48.49257355,Grupo de 2 farmácias: Big Ben / Farmácia do Trabalhador,agrupado_100m
+3608431331,node,-1.4617727999999999,-48.4891206,Grupo de 2 farmácias: Extrafarma / Drogarias Maxi Popular,agrupado_100m
+3608431340,node,-1.4601305,-48.4888226,Pague Menos,amenity=pharmacy
+3608431341,node,-1.4619774,-48.4871179,Drogasil,amenity=pharmacy
+3670258746,node,-1.4401479,-48.4570416,Extrafarma,amenity=pharmacy
+3670258760,node,-1.4349728,-48.4535781,Extrafarma,amenity=pharmacy
+4241001631,node,-1.4679836,-48.4883983,Big Ben,amenity=pharmacy
+4249914676,node,-1.4164233,-48.4810639,,amenity=pharmacy
+4375121988,node,-1.4333347,-48.4644345,Extrafarma,amenity=pharmacy
+4375122589,node,-1.4545892,-48.485758,Extrafarma,amenity=pharmacy
+4905044032,node,-1.4523518,-48.4829704,Extrafarma,amenity=pharmacy
+4969372321,node,-1.4563265,-48.4773343,Extrafarma,amenity=pharmacy
+5258189842,node,-1.4581676,-48.4772339,Pague Menos,amenity=pharmacy
+5258207391,node,-1.4569646,-48.4906836,Big Ben,amenity=pharmacy
+5649767921,node,-1.4551567,-48.4812877,Drogerias MAXI Popular,amenity=pharmacy
+7895484687,node,-1.4463079,-48.4611437,Drogaria Globo,amenity=pharmacy
+7903636922,node,-1.4564458,-48.4513098,Extrafarma,amenity=pharmacy
+7906950040,node,-1.4591268,-48.4533226,,amenity=pharmacy
+7910086451,node,-1.4567941,-48.4522138,,amenity=pharmacy
+8391234917,node,-1.4521881,-48.5026454,Ponto das Ervas Medicinais,amenity=pharmacy
+9689013243,node,-1.4567441,-48.4617012,Extrafarma,amenity=pharmacy
+11698645965,node,-1.4601654,-48.49888,,amenity=pharmacy
+12138000102,node,-1.4513848,-48.4726525,Drogaria Pague Menos,amenity=pharmacy
+12388969786,node,-1.4258169,-48.4702851,Drogarias Maxi Popular,amenity=pharmacy
+12388969788,node,-1.4335332,-48.4562303,Extra Farma,amenity=pharmacy
+12390962377,node,-1.4370848,-48.4663756,Pague Menos,amenity=pharmacy
+12390993818,node,-1.4379704,-48.4670118,Extrafarma,amenity=pharmacy
+12391006105,node,-1.4454695,-48.4860082,Drogasil,amenity=pharmacy
+12394732887,node,-1.4298964,-48.4482734,Farma Norte,amenity=pharmacy
+12397584086,node,-1.430505,-48.4491797,Farma Bairro,amenity=pharmacy
+12398848154,node,-1.4486652,-48.4780014,Drogasil,amenity=pharmacy
+12398887089,node,-1.4515946,-48.4759378,Drogasil,amenity=pharmacy
+12398887090,node,-1.4513506,-48.4709089,Extrafarma,amenity=pharmacy
+12400613157,node,-1.4555028,-48.4829479,Extrafarma,amenity=pharmacy
+12400613166,node,-1.4580864,-48.4755721,Extrafarma,amenity=pharmacy
+12401921362,node,-1.4343405,-48.457585,Extrafarma,amenity=pharmacy
+12403718414,node,-1.4241095,-48.4500589,Drogasil,amenity=pharmacy
+12405638239,node,-1.3988926,-48.4743015,Extrafarma,amenity=pharmacy
+12406674363,node,-1.4221142,-48.4894393,Drogaria Popular,amenity=pharmacy
+12406734148,node,-1.38955985,-48.479539,Grupo de 2 farmácias: Reinafarma,agrupado_100m
+12708175151,node,-1.4282555,-48.472024,,amenity=pharmacy
+12708203774,node,-1.4291646,-48.47290015,Grupo de 2 farmácias: (sem nome),agrupado_100m
+12708212965,node,-1.426947,-48.4712101,,amenity=pharmacy
+13180283203,node,-1.4664008,-48.476387,Extrafarma,amenity=pharmacy
+13315563469,node,-1.4019496,-48.4532289,Droga Norte,amenity=pharmacy
+162768607,way,-1.4044852,-48.4299674,Extrafarma,amenity=pharmacy
+331013632,way,-1.4567482,-48.4953658,Farmácia do Trabalhador,amenity=pharmacy
+346105802,way,-1.4611183,-48.4901884,Drogasil,amenity=pharmacy
+364596400,way,-1.4034469,-48.4417847,Big Ben,amenity=pharmacy
+543951940,way,-1.4582315,-48.4848617,,amenity=pharmacy
+607168162,way,-1.4722886,-48.4824469,Extrafarma,amenity=pharmacy
+1170053867,way,-1.4349129,-48.4648897,Drogarias Globo,amenity=pharmacy
+1226347449,way,-1.4385522,-48.456642,Pharmapele Farmácia de manipulação,amenity=pharmacy
+1227056073,way,-1.4519642,-48.4884609,Drogasil,amenity=pharmacy
+1230165479,way,-1.4249118,-48.4582752,UniPharm,amenity=pharmacy
+1333221597,way,-1.4676173,-48.4655063,,amenity=pharmacy

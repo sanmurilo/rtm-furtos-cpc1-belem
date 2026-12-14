@@ -1,0 +1,23 @@
+# ---- nunca publicar ----
+# boletins de ocorrência e qualquer dado pessoal
+dados/segup/
+dados/boletins/
+*boletim*
+*BOP*
+# rascunhos do artigo (têm dados de contato do autor e ainda não foram publicados)
+artigo/*.docx
+artigo/*.pdf
+artigo/artigo_texto.md
+
+# ---- grandes demais ou refeitos pelos scripts ----
+dados/cnpj/
+dados/osm/fatores/cache_geocodificacao.json
+__pycache__/
+*.pyc
+~$*
+
+# dados brutos da Receita Federal (CNPJ, nomes e endereços): refeitos por baixar_bares_cnpj.py
+dados/osm/fatores/bruto/
+# modelo de artigo da revista
+artigo/modelo_artigo.docx
+versoes_ambiente.txt

@@ -1,0 +1,24 @@
+# Bibliotecas usadas no projeto RTM — CPC I (Belém/PA)
+# Instalar:  python -m pip install -r requirements.txt
+# As versões abaixo são as mínimas testadas. As versões exatas do seu computador ficam
+# registradas em versoes_ambiente.txt (gerado por registrar_versoes.py).
+
+# análise e simulação (rtm_cpc1_simulacao.py)
+numpy>=2.0
+scipy>=1.13
+statsmodels>=0.14
+glum>=3.0
+matplotlib>=3.9
+
+# geometria e mapas (Figura 1, fatores, conferência)
+shapely>=2.0
+pyproj>=3.6
+pyshp>=2.3
+
+# montagem do artigo (montar_artigo.py)
+python-docx>=1.1
+lxml>=5.0
+pypandoc_binary>=1.13      # equações nativas do Word
+
+# opcional: escolas pelo Censo Escolar (INEP) em baixar_fatores_osm.py
+# geobr>=0.2

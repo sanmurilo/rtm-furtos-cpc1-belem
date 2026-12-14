@@ -1,0 +1,90 @@
+osm_id,tipo,lat,lon,nome,tag
+505204961,node,-1.4495763,-48.4903219,Instituto Dom Bosco,amenity=school
+621053911,node,-1.4609289,-48.4862538,,amenity=school
+1699830905,node,-1.4633879,-48.4911545,Colegio Ideal,amenity=school
+2334478312,node,-1.44176045,-48.462801299999995,Grupo de 2 escolas: Colégio Unamea / Colégio Ipiranga,agrupado_150m
+2632563609,node,-1.452593,-48.4852194,Colégio Marista Nossa Senhora de Nazaré,amenity=school
+3601734672,node,-1.4554851,-48.4859208,Colégio Moderno,amenity=school
+3608431328,node,-1.4594615333333334,-48.49106846666666,Grupo de 3 escolas: Colégio Santa Rosa / Collegio Santa Rosa / Escola Estadual de Ensino Fundamental José Veríssimo,agrupado_150m
+3608431330,node,-1.4635191,-48.486715366666665,Grupo de 3 escolas: Escola Amazonas de Figueiredo / Centro Integrado de Educação Mundo da Abelinha / Centro Educacional A Corujinha,agrupado_150m
+3682967676,node,-1.43613195,-48.45647855,Grupo de 2 escolas: Ginásio de Esporte da Escola Adventista / Instituto Adventista Grão Pará,agrupado_150m
+3686356157,node,-1.40670915,-48.437690849999996,Grupo de 2 escolas: Escola Adventista da Marambaia / EEEFM Profª Hilda Vieira,agrupado_150m
+3944598684,node,-1.4530693333333333,-48.448169,Grupo de 3 escolas: Escola Municipal UEI São Francisco / Escola De Música / Escola matheus do carmo,agrupado_150m
+3944598701,node,-1.456453,-48.4483126,Escola Estelina Valmont,amenity=school
+3944598703,node,-1.4549494666666665,-48.4500081,Grupo de 3 escolas: Escola Estadual Brigadeiro Fontinele / Escola Priv. Infantil AGAPÊ / Escola Priv. Infantil GRAHAM BELL,agrupado_150m
+3948869527,node,-1.4526258,-48.4437312,Escola Estadual Professor Virgílio Libonati,amenity=school
+4331477051,node,-1.4428646,-48.4607131,Colégio CESE - Pequeno Príncipe,amenity=school
+4402583580,node,-1.4753215,-48.4570712,Núcleo de Astronomia (NASTRO),amenity=school
+4605018491,node,-1.4048813,-48.4413914,EPM,amenity=school
+4703925910,node,-1.4573304,-48.4696171,Grupo de 3 escolas: Fapan-Faculdade Pan Amazônica / Unip Belém - Cremação / Escola Bento XV,agrupado_150m
+5173540123,node,-1.44505265,-48.460556600000004,Grupo de 2 escolas: Centro Educacional Souza Araújo / Colégio Alfa,agrupado_150m
+5256387577,node,-1.4590024,-48.4707544,,amenity=school
+5300216649,node,-1.3766421,-48.4782666,Eunice Weaver,amenity=school
+5662356468,node,-1.4394692,-48.4872995,Escola Santa Emília,amenity=school
+6065057303,node,-1.388544,-48.4684042,Equipe Cristal,amenity=school
+6860561071,node,-1.4659583,-48.4484587,Escola de Ensino Fundamental `Novas Luzes,amenity=school
+6860561077,node,-1.46318554,-48.44966929,Grupo de 10 escolas: Creche do Bettinho / Escola Priv. Fun. I / Igreja Evang. Deus é amor / Escola de música / Escola Priv. Infantil / EMEIF Solerno Moreira / Escola Municipal Solermo Moreira / (sem nome) / Escola Municipal Parque Amazônia,agrupado_150m
+6860561078,node,-1.4594033,-48.44914526666667,Grupo de 6 escolas: EEEF NUREMBERG BORJA DE BRITO FILHO / Centro Educacional / Escola Priv. Fun. I / Creche,agrupado_150m
+6903684592,node,-1.4504612,-48.4515258,Escola Priv. Infantil Ebenézer,amenity=school
+6903684598,node,-1.4547778,-48.452821549999996,Grupo de 2 escolas: Colégio CEPE / Colégio PIAGET,agrupado_150m
+7906950032,node,-1.4591164,-48.45334965,Grupo de 2 escolas: (sem nome),agrupado_150m
+9694079882,node,-1.4577798,-48.4632481,Santo Dumont,amenity=school
+10705682138,node,-1.4683001,-48.4589424,EEEF Rosa Gattorno,amenity=school
+10908414126,node,-1.4186942,-48.4617758,Escola Emeliana Sarmento,amenity=school
+12194096251,node,-1.4318012,-48.488464,Grupo de 2 escolas: E. E. E. M. Magalhães Barata / (sem nome),agrupado_150m
+12259904458,node,-1.4155267,-48.4752165,E.E.E.F. Mário Carneiro De Miranda,amenity=school
+12281700900,node,-1.4479266,-48.49257015,Grupo de 2 escolas: EEEFM Benjamin Constant / Colégio Mirante,agrupado_150m
+12334635397,node,-1.4732541,-48.4676724,EMEF Prof Amália Paumgartten,amenity=school
+12334638451,node,-1.4660874,-48.4685594,15 de outubro,amenity=school
+12334638452,node,-1.4660551666666664,-48.465756133333336,Grupo de 3 escolas: Alexandre Zacharias De Assumpção / EEEM GOV ALEXANDRE ZACARIAS DE ASSUMPÇÃO / EEEFM Barão de Igarapé Miri,agrupado_150m
+12383270275,node,-1.44615,-48.4938346,Maple Bear,amenity=school
+12390961022,node,-1.4418654499999999,-48.4798045,Grupo de 2 escolas: Step by step,agrupado_150m
+12390988837,node,-1.4282174,-48.4573942,E.E.E.F.M. Jarbas Passarinho,amenity=school
+12403718412,node,-1.4239889,-48.4498046,,amenity=school
+12405638241,node,-1.3967053,-48.4758799,Educação Infantil Mosaico,amenity=school
+12694054151,node,-1.40637775,-48.482296325,Grupo de 4 escolas: (sem nome) / EEEIF Ruy Paranatinga Barata / EEEIFM Prof Antonio Gomes Moreira Junior,agrupado_150m
+12708160858,node,-1.4668496,-48.4886616,EEEMF Prof: Camilo Salgado,amenity=school
+12750364926,node,-1.4048801,-48.4555301,Centro Educacional Mendara,amenity=school
+13172109301,node,-1.41597995,-48.443772249999995,Grupo de 2 escolas: EEEF Preventório Santa Terezinha / Colégio Militar de Belém,agrupado_150m
+13172156701,node,-1.4518044,-48.4777319,Colégio Impacto - Unidade Alcindo Cacela,amenity=school
+13684893317,node,-1.4745008,-48.4753974,escola monsenho azevedo ensino fundamental,amenity=school
+13684893321,node,-1.4724888,-48.4915619,,amenity=school
+13806971158,node,-1.4656688,-48.5002748,E.E.E.F.CALDEIRA CASTELO BRANCO,amenity=school
+13806971164,node,-1.4382455,-48.4831927,CIPP,amenity=school
+13806971165,node,-1.4422916,-48.4830261,DR Freitas,amenity=school
+258489577,way,-1.3993514,-48.4394056,E.E.E.F.M  Prof. Temistocles de Araújo,amenity=school
+258490542,way,-1.4009197,-48.4356238,Escola Estadual Almirante Tamandaré,amenity=school
+330470349,way,-1.4551307,-48.4838687,Instituto Estadual Carlos Gomes,amenity=school
+344930440,way,-1.4589048,-48.5056326,Colégio Salesiano Nossa Senhora do Carmo,amenity=school
+424669987,way,-1.4128304,-48.4435469,EEEFM - Presidente Costa e Silva,amenity=school
+428576020,way,-1.4556941,-48.5006645,Colégio Estadual Paes de Carvalho,amenity=school
+428833199,way,-1.4506445,-48.4686112,Escola municipal Benvinda de franca messias,amenity=school
+542840099,way,-1.4529311,-48.4458431,Escola Estadual Mário Barbosa;Escola Estadual Mario Barbosa,amenity=school
+543749347,way,-1.45572115,-48.4701827,Grupo de 2 escolas: Colégio Teorema / Colégio Absoluto,agrupado_150m
+543753277,way,-1.45379,-48.4685557,Augusto Meira,amenity=school
+548690555,way,-1.3978326,-48.4710166,,amenity=school
+921420112,way,-1.4113308,-48.4413481,Colégio Da Vince,amenity=school
+1219418732,way,-1.4478286,-48.4962376,Colégio Santo Antônio,amenity=school
+1224753670,way,-1.4081917,-48.4402244,EEEFM Jarbas Passarinho,amenity=school
+1233167901,way,-1.4400148,-48.4605112,,amenity=school
+1265210799,way,-1.432749,-48.4468553,Escola Lápis de Cor,amenity=school
+1268250393,way,-1.3971637,-48.437456,EEEf Dr Carlos Guimarães,amenity=school
+1268491785,way,-1.3990218,-48.4482158,E.M.E.I.F Palmira Lins de Carvalho,amenity=school
+1280721302,way,-1.4007822,-48.4521481,Escola Adventista,amenity=school
+1280721303,way,-1.4013485,-48.4437128,Colégio CEAM (Centro de Estudos da Amazônia),amenity=school
+1280721304,way,-1.3984411,-48.4585512,EEEMP Prof. Francisco da Silva Nunes,amenity=school
+1305471948,way,-1.4638091,-48.4764121,EMEI Venuzina Marinho de Carvalho,amenity=school
+1330087857,way,-1.4033748,-48.4452371,EMEF República de Portugal,amenity=school
+1330087858,way,-1.3975544,-48.4555715,EEEFM Profª Hilda Vieira,amenity=school
+1341535885,way,-1.3960606,-48.4409758,E.E.E.F.M Duque de Caxias,amenity=school
+1341542150,way,-1.4070581,-48.4464545,Sisetama Educacional Filadélfia,amenity=school
+1342276790,way,-1.4013418,-48.43382,Santa Madre,amenity=school
+1342279120,way,-1.4258126,-48.4509829,Bilíngue Surdez,amenity=school
+1372495207,way,-1.4156684,-48.4734625,Escola CAtarina Labore,amenity=school
+1372495737,way,-1.4182533,-48.4798061,Escola Municipal Inês de Mendonça Maroja,amenity=school
+1372496699,way,-1.4380825,-48.4784195,COLÉGIO CESEP,amenity=school
+1417319134,way,-1.454774,-48.4929658,I E E P,amenity=school
+1443798903,way,-1.4674979,-48.4823299,,amenity=school
+1443798904,way,-1.4634187,-48.4801071,,amenity=school
+1490858624,way,-1.3994281,-48.482536350000004,Grupo de 2 escolas: Escola Estadual Jonathas Pontes Athias / Escola Estadual Renato Pinheiro Condurú,agrupado_150m
+1490858628,way,-1.3993959,-48.4782605,Escola Municipal Ida de Oliveira,amenity=school

@@ -1,0 +1,19 @@
+osm_id,tipo,lat,lon,nome,tag
+3944598698,node,-1.45564195,-48.451824,Mercado da Terra Firme / Feira da terra  firme,agrupado_200m
+9694079891,node,-1.4568673,-48.4605516,Feira da Mundurucus,amenity=marketplace
+11306323661,node,-1.45272796,-48.503677319999994,Feira do Açái / Feira do Açaí / Mercado de Ferro / Mercado Ver-o-Peso / Mercado de Carne Francisco Bolonha,agrupado_200m
+13203012803,node,-1.4465016,-48.4247951,CEASA - Centrais de Abastecimento do Estado do Pará,amenity=marketplace
+265878422,way,-1.4514190500000002,-48.4683607,Mercado de São Brás / Feira de São Brás,agrupado_200m
+360919654,way,-1.4025963,-48.4827916,Feira do CDP,amenity=marketplace
+491977551,way,-1.4545427,-48.4381871,Feira da Agricultura Familiar,amenity=marketplace
+801422282,way,-1.4401393,-48.4834518,Mercado Santa Luzia,amenity=marketplace
+1163489778,way,-1.4752518,-48.4930929,Complexo do Jurunas,amenity=marketplace
+1317536287,way,-1.4199951,-48.4827421,Feira do Barreiro,amenity=marketplace
+1320181518,way,-1.4642964,-48.4771406,Mercado Municipal da Cremação,amenity=marketplace
+1333221131,way,-1.4672146,-48.4690448,MERCADO MUNICIPAL DO GUAMÁ,amenity=marketplace
+1372484406,way,-1.4278155,-48.47245055,Mercado Publico da Pedreira I / Mercado Publico da Pedreira II,agrupado_200m
+manual,manual,-1.4360064658394915,-48.46233622883259,Feira da 25,incluído manualmente
+manual,manual,-1.4115177487111032,-48.468465228009144,Feira da Sacramenta,incluído manualmente
+manual,manual,-1.4012324,-48.4537509,Feira da Marambaia,incluído manualmente
+manual,manual,-1.4058824,-48.4476765,Feira da Tavares Bastos,incluído manualmente
+manual,manual,-1.430723665994445,-48.484449079619324,Feira do Telégrafo,incluído manualmente

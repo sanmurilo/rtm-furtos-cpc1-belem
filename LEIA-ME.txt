@@ -1,0 +1,55 @@
+PROJETO: Predição espacial de furtos com Risk Terrain Modeling no CPC I (Belém-PA)
+Artigo para a Revista Tópicos. Organização da pasta D:\Artigo_pmpa\RTM (12/12/2026)
+
+ORDEM DE EXECUÇÃO (abrir o terminal nesta pasta)
+  1. python baixar_paradas_osm.py          -> baixa paradas e vias do OpenStreetMap para dados\osm\
+  1b. python baixar_fatores_osm.py         -> baixa bares, farmácias, escolas, bancos, feiras, praças e postes
+                                              para dados\osm\fatores\ (fontes oficiais: fontes_dados_fatores.md)
+  1b2. python baixar_agencias_bcb.py      -> agências bancárias oficiais do Banco Central, geocodificadas
+                                              (substituem as do OSM no modelo)
+  1b2b. python baixar_bares_cnpj.py      -> bares oficiais (CNPJ da Receita, CNAE 5611-2/04 e 2/05), geocodificados
+                                              (baixa ~5 GB na 1ª vez; substituem os bares do OSM no modelo)
+  1b3. python geocodificar_manuais.py    -> preenche lat/lon das feiras e praças que você escreveu em
+                                              dados\osm\fatores\feiras_manuais.csv / pracas_manuais.csv
+  1c. python limpar_fatores.py             -> limpa os fatores: praças só da lista de referência, farmácias a menos de 100 m
+                                              viram um ponto (critérios editáveis no início do script; originais ficam em dados\osm\fatores\bruto\;
+                                              o que saiu e por quê: dados\osm\fatores\removidos.csv)
+  1d. python gerar_conferencia.py          -> conferencia\mapa_conferencia.html (mapa) e
+                                              conferencia\conferencia_fatores.csv (planilha para conferir os pontos)
+  2. python Figura2_Mapa_CPC_I_script.py   -> Figura 2 (localização do CPC I + corredores viários)
+                                              corredores: editar a lista CORREDORES no início do script
+  2b. python fluxograma_metodologia.py    -> Figura 1 (fluxograma das etapas)
+  3. python rtm_cpc1_simulacao.py          -> Figuras 3 a 5 (PNG e SVG) e resumo.json em saida_rtm\
+  4. python artigo\montar_artigo.py artigo\artigo_texto.md artigo\modelo_artigo.docx artigo\Artigo_RTM_CPC_I_Revista_Topicos.docx .
+                                           -> artigo no modelo da revista (.docx); salvar como PDF pelo Word
+
+BIBLIOTECAS
+  pip install numpy scipy matplotlib shapely pyproj pyshp statsmodels glum python-docx
+  opcional (escolas do INEP): pip install geobr
+
+PASTAS
+  dados\                bases geográficas (IBGE, PMPA) e dados\osm\ (OpenStreetMap)
+  saida_rtm\            figuras 2 a 4 e resumo.json da simulação
+  artigo\               texto do artigo, modelo oficial da revista, script de montagem, DOCX e PDF
+  revistatopicos\       normas da revista e livro de redação científica
+  scripts_anteriores\   testes iniciais no bairro da Pedreira (KDE, Gi*, near-repeat e RTM)
+
+O QUE É REAL E O QUE É SIMULADO
+  Real: limites dos bairros (IBGE/PMPA), paradas de ônibus e vias principais (OpenStreetMap)
+        e, depois de rodar o passo 1b, os demais fatores encontrados no OSM/INEP.
+  Simulado: fatores sem arquivo em dados\osm\fatores\ (ex.: trechos mal iluminados) e todos os furtos.
+  O terminal e o aviso em vermelho das figuras mostram o que foi real e o que foi simulado em cada rodada.
+  Quando os boletins da SEGUP/SIAC chegarem, substituir as funções simular_fatores() e
+  simular_furtos() do rtm_cpc1_simulacao.py pela leitura dos dados reais.
+
+DOCUMENTO EDITÁVEL ONLINE: https://claude.ai/artifact/QdZXKjok7hpkvKoxTUqbEt
+
+ROBUSTEZ (100 repetições da simulação, Tabela 2 do artigo)
+  python rtm_robustez_sementes.py dados 100 2
+     -> saida_rtm\robustez_sementes.json e .csv (leva ~25-30 min; o último número = processos em paralelo)
+
+REPRODUTIBILIDADE
+  0. python -m pip install -r requirements.txt     (instala as bibliotecas)
+     python registrar_versoes.py                    (gera versoes_ambiente.txt: Python, sistema e versões)
+  Para publicar no GitHub/Zenodo: README.md, LICENSE (MIT), CITATION.cff e .gitignore já estão prontos.
+  O .gitignore deixa de fora os boletins de ocorrência, os rascunhos do artigo e os zips do CNPJ.
