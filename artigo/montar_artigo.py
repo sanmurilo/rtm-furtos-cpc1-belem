@@ -21,7 +21,7 @@ FIGS = {1: os.path.join(BASE, "Figura1_Fluxograma.png"),
         3: os.path.join(BASE, "saida_rtm", "fig3_fatores_cpc1.png"),
         4: os.path.join(BASE, "saida_rtm", "fig4_terreno_risco_cpc1.png"),
         5: os.path.join(BASE, "saida_rtm", "fig5_validacao_cpc1.png")}
-FIG_W = {1: 14.0, 2: 16.0, 3: 12.5, 4: 14.0, 5: 15.0}
+FIG_W = {1: 14.0, 2: 16.0, 3: 12.5, 4: 14.0, 5: 16.0}
 TNR = "Times New Roman"
 LARG7 = [2.9, 2.0, 2.0, 2.0, 3.2, 1.5, 2.4]            # Tabela 2 (100 repetições)
 LARG = {"Quadro": [3.4, 6.2, 6.4], "Tabela": [3.6, 3.8, 1.5, 2.5, 1.7, 1.9]}

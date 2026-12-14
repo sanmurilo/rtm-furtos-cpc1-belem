@@ -565,26 +565,43 @@ ax.legend(handles=[Line2D([], [], color="#185FA5", lw=1)] + _hc,
 eixos(ax); ax.text(0, -0.03, AVISO, transform=ax.transAxes, fontsize=7, color="#A32D2D", va="top")
 salva(fig, "fig4_terreno_risco_cpc1", bbox_inches="tight")
 
-# Fig 4: curva de captura
+# Fig 5: curva de captura (a: curva inteira; b: detalhe dos primeiros 20% da área)
 area = np.arange(1, N + 1) / N * 100
-fig, ax = plt.subplots(figsize=(6.3, 3.9))
-ax.plot(area, area, color="#B4B2A9", lw=1, ls="--"); ax.text(70, 63, "Acaso", color="#888780", fontsize=8)
-ax.plot(area, cap_kde * 100, color="#888780", lw=1.5)
-ax.plot(area, cap_full * 100, color="#185FA5", lw=1.3, ls=(0, (4, 2)))
-ax.plot(area, cap_rtm * 100, color="#185FA5", lw=2.2)
-ax.axvline(10, color="#D3D1C7", lw=1)
-ax.scatter([10, 10, 10], [t10_full * 100, t10_rtm * 100, t10_kde * 100],
-           color=["#185FA5", "#185FA5", "#888780"], s=16, zorder=4)
-lab = lambda v: f"{v*100:.0f}%"
 import matplotlib.patheffects as pe
 H = [pe.withStroke(linewidth=3, foreground="white")]
-ax.text(12, t10_full * 100 + 6, f"RTM + bairro: {lab(t10_full)}", color="#185FA5", fontsize=8, path_effects=H, zorder=6)
-ax.text(12, t10_rtm * 100 - 1, f"RTM (só ambiente): {lab(t10_rtm)}", color="#185FA5", fontsize=8, path_effects=H, zorder=6)
-ax.text(12, t10_kde * 100 - 9, f"Mapa de calor: {lab(t10_kde)}", color="#5F5E5A", fontsize=8, path_effects=H, zorder=6)
+CURVAS = [  # (rótulo da legenda, curva, valor aos 10%, cor, estilo, espessura)
+    ("RTM + bairro (fatores do ambiente e histórico do bairro)", cap_full, t10_full, "#C0392B", (0, (5, 2)), 2.0),
+    ("RTM (só fatores do ambiente)", cap_rtm, t10_rtm, "#1F4E8C", "-", 2.4),
+    ("Mapa de calor (furtos do período anterior)", cap_kde, t10_kde, "#3B8E2E", (0, (6, 2, 1.5, 2)), 2.0),
+]
+fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.2, 3.7), gridspec_kw={"width_ratios": [1.15, 1]})
+for a in (ax, bx):
+    a.plot(area, area, color="#444441", lw=1, ls=":", label="Acaso (células escolhidas ao acaso)")
+    for rot, cur, _, cor, ls, lw in CURVAS:
+        a.plot(area, cur * 100, color=cor, lw=lw, ls=ls, label=rot)
+    a.axvline(10, color="#9C9A92", lw=0.9, ls="-", zorder=0)
+    a.grid(color="#ECEAE3", lw=0.6); a.set_axisbelow(True)
 ax.set_xlim(0, 100); ax.set_ylim(0, 100)
-ax.set_xlabel("% da área do CPC I (células ordenadas do maior para o menor risco)")
+ax.set_xlabel("% da área do CPC I\n(células ordenadas do maior para o menor risco)")
 ax.set_ylabel("% dos furtos de validação captados")
-fig.text(0.02, 0.005, AVISO, fontsize=7, color="#A32D2D")
-fig.tight_layout(rect=[0, 0.08, 1, 1]); salva(fig, "fig5_validacao_cpc1")
+ax.add_patch(plt.Rectangle((0, 0), 20, 45, fill=False, ec="#444441", lw=0.8, ls="--"))
+ax.text(21, 3, "detalhe em (b)", fontsize=7, color="#444441")
+ax.set_title("(a) Curva completa", fontsize=9, loc="left")
+bx.set_xlim(0, 20); bx.set_ylim(0, 45)
+bx.set_xlabel("% da área do CPC I")
+bx.set_title("(b) Detalhe dos primeiros 20% da área", fontsize=9, loc="left")
+ys = sorted([(v * 100, cor) for _, _, v, cor, _, _ in CURVAS] + [(10.0, "#444441")], reverse=True)
+pos = []
+for y, _ in ys:                                   # rótulos sem sobreposição
+    p = y if not pos else min(y, pos[-1] - 3.2)
+    pos.append(p)
+for (y, cor), p in zip(ys, pos):
+    bx.scatter([10], [y], color=cor, s=22, zorder=5, edgecolor="white", lw=0.6)
+    bx.annotate(f"{y:.0f}%", (10, y), (11.2, p), fontsize=8.5, color=cor, fontweight="bold",
+                va="center", path_effects=H, arrowprops=dict(arrowstyle="-", color=cor, lw=0.6))
+fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=2, fontsize=7.5, frameon=False,
+           bbox_to_anchor=(0.5, 0.085), handlelength=3.2)
+fig.text(0.01, 0.005, AVISO, fontsize=6.5, color="#A32D2D")
+fig.tight_layout(rect=[0, 0.2, 1, 1]); salva(fig, "fig5_validacao_cpc1")
 
 print(json.dumps(resumo, ensure_ascii=False, indent=1))
