@@ -21,7 +21,7 @@ FIGS = {1: os.path.join(BASE, "Figura1_Fluxograma.png"),
         3: os.path.join(BASE, "saida_rtm", "fig3_fatores_cpc1.png"),
         4: os.path.join(BASE, "saida_rtm", "fig4_terreno_risco_cpc1.png"),
         5: os.path.join(BASE, "saida_rtm", "fig5_validacao_cpc1.png")}
-FIG_W = {1: 14.0, 2: 16.0, 3: 12.5, 4: 14.0, 5: 16.0}
+FIG_W = {1: 14.0, 2: 16.0, 3: 16.0, 4: 14.0, 5: 16.0}
 TNR = "Times New Roman"
 LARG7 = [2.9, 2.0, 2.0, 2.0, 3.2, 1.5, 2.4]            # Tabela 2 (100 repetições)
 LARG = {"Quadro": [3.4, 6.2, 6.4], "Tabela": [3.6, 3.8, 1.5, 2.5, 1.7, 1.9]}
@@ -48,7 +48,7 @@ for el in list(body):
 
 # ---------------------------------------------------------------- texto
 def limpar(s):
-    s = s.replace("&#91;", "[").replace("\\[", "[").replace("\\]", "]").replace("\\*", "*")
+    s = s.replace("&#91;", "[").replace("\\[", "[").replace("\\]", "]").replace("\\*", "*").replace("\\_", "_")
     return s.strip()
 
 lines = open(MD, encoding="utf-8").read().split("\n")
@@ -238,7 +238,7 @@ def _imagem_eq(latex):
     return arq
 
 def equacao(latex="", num=None):
-    m = re.search(r"\\qquad\s*\((\d+)\)\s*$", latex)
+    m = re.search(r"\\qquad\s*\((?:\\text\{)?([A-Z]?\.?\d+)\}?\)\s*$", latex)
     if m:
         num, latex = m.group(1), latex[:m.start()].strip()
     p = d.add_paragraph(style="Normal")
@@ -364,6 +364,12 @@ while i < n:
         p = d.add_paragraph(style="Título Centralizado Resumo"); runs(p, "REFERÊNCIAS"); nivel(p, 0)
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT; p.paragraph_format.keep_with_next = True
         estado = "refs"; i += 1; continue
+    if ln.startswith("# APÊNDICE"):                                   # apêndice: página nova, depois das referências
+        pb = d.add_paragraph(style="Normal"); pb.paragraph_format.page_break_before = True
+        pb.paragraph_format.space_after = Pt(0)
+        p = d.add_paragraph(style="Título Centralizado Resumo"); runs(p, limpar(ln[2:])); nivel(p, 0)
+        p.paragraph_format.keep_with_next = True
+        estado = "corpo"; i += 1; continue
     if ln.startswith("# "):
         t = limpar(ln[2:]); t = re.sub(r"^(\d+) ", r"\1. ", t)
         titulo_secao(t); i += 1; continue
@@ -388,6 +394,10 @@ while i < n:
         while not lines[j].strip(): j += 1
         if lines[j].startswith("Fonte:"):
             fonte(limpar(lines[j])); j += 1
+            k = j
+            while k < n and not lines[k].strip(): k += 1
+            if k < n and lines[k].startswith("Nota:"):          # nota da figura/tabela, logo abaixo da fonte
+                fonte(limpar(lines[k])); j = k + 1
         i = j; continue
     if estado == "refs":
         if s.startswith("[Itens marcados"):
@@ -400,7 +410,11 @@ while i < n:
     if s.startswith("[") and s.endswith("]") and len(s) < 200:
         par(s, color=VERMELHO, italic=True)
     else:
-        par(s)
+        p = par(s)
+        k = i + 1
+        while k < n and not lines[k].strip(): k += 1
+        if k < n and lines[k].startswith("```latex"):      # parágrafo que apresenta a equação fica com ela
+            p.paragraph_format.keep_with_next = True
     i += 1
 
 # ---------------------------------------------------------------- links das citações

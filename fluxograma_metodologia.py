@@ -25,21 +25,21 @@ METO = ("#F1EFE8", "#5F5E5A")
 ETAPAS = [
     ("1. Dados reais",
      ["Fatores de risco: OpenStreetMap, Receita Federal (CNPJ) e Banco Central",
-      "Limites dos bairros: IBGE  •  Total de furtos: SEGUP (18.291 por ano)"], REAL, "3.3–3.4"),
+      "Limites dos bairros: IBGE  •  Total de furtos: SEGUP (18.291 em 2026)"], REAL, "3.3–3.4"),
     ("2. Tratamento dos dados",
      ["Limpeza e agrupamento dos fatores; polos de bares",
-      "Grade de 50 m (38.687 células); raio de 50 a 300 m escolhido pelo AIC (Eq. 1–2)"], METO, "3.4–3.5"),
+      "Grade de 50 m (38.687 células); raio de 50 a 300 m escolhido pelo AIC (Eq. 1 e A.1)"], METO, "3.4–3.5"),
     ("3. Simulação dos furtos",
      ["Efeitos conhecidos para cinco fatores e nenhum efeito para três",
-      "Trecho mal iluminado simulado; volume calibrado pelo total real (Eq. 12)"], SIMU, "3.6"),
+      "Trecho mal iluminado simulado; volume calibrado pelo total real (Eq. 7)"], SIMU, "3.6"),
     ("4. Modelagem",
-     ["Regressão de Poisson com controle por bairro (Eq. 3–4)",
-      "Seleção por LASSO com validação cruzada espacial (Eq. 5); reajuste e teste de Wald"], METO, "3.5"),
+     ["Regressão de Poisson com controle por bairro (Eq. 2 e A.2)",
+      "Seleção por LASSO com validação cruzada espacial (Eq. A.3); reajuste e teste de Wald"], METO, "3.5"),
     ("5. Terreno de risco",
-     ["Risco relativo de cada fator (RRV) e risco composto de cada célula (RRS) (Eq. 6–7)"], METO, "4.2–4.3"),
+     ["Risco relativo de cada fator (RRV) e risco composto de cada célula (RRS) (Eq. 3–4)"], METO, "4.2–4.3"),
     ("6. Validação",
-     ["Captura e PAI dos 10% de células de maior risco (Eq. 8)",
-      "Comparação com o mapa de calor (Eq. 9) e teste de Monte Carlo (Eq. 10)"], METO, "4.4"),
+     ["Captura e PAI dos 10% de células de maior risco (Eq. 5)",
+      "Comparação com o mapa de calor (Eq. A.4) e teste de Monte Carlo (Eq. A.5)"], METO, "4.4"),
     ("7. Recuperação dos efeitos",
      ["Comparação entre os efeitos estimados e os simulados"], SIMU, "4.6"),
 ]
@@ -75,7 +75,7 @@ for (t1, b1), (t2, b2) in zip(caixas, caixas[1:]):
 t2, b2 = caixas[1]
 ax.add_patch(FancyBboxPatch((x1 + 3, b2 + 1), 12.5, t2 - b2 - 2, boxstyle="round,pad=0,rounding_size=1.4",
                             fc=REAL[0], ec=REAL[1], lw=0.9, ls="--"))
-ax.text(x1 + 9.25, (t2 + b2) / 2, "Fatores nos\ncorredores\n(Eq. 11;\nseção 4.1)",
+ax.text(x1 + 9.25, (t2 + b2) / 2, "Fatores nos\ncorredores\n(Eq. 6;\nseção 4.1)",
         fontsize=7.0, ha="center", va="center", color="#2C2C2A")
 seta(x1, (t2 + b2) / 2, x1 + 3, (t2 + b2) / 2)
 

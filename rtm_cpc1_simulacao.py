@@ -545,7 +545,7 @@ ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), frameon=False, fontsize=8
           labels=ax.get_legend_handles_labels()[1]
           + (["Via principal (OSM)" if usa_vias_osm else "Corredor viário (fictício)"] if MOSTRAR_VIAS else [])
           + [l.replace(": ", ":\n").replace("; ", "\n") for l in _lc])
-eixos(ax); ax.text(0, -0.03, AVISO, transform=ax.transAxes, fontsize=7, color="#A32D2D", va="top")
+eixos(ax)   # origem dos dados: "Nota:" abaixo da Fonte, no texto do artigo
 salva(fig, "fig3_fatores_cpc1", bbox_inches="tight")
 
 # Fig 3: terreno de risco
@@ -562,7 +562,7 @@ _hc, _lc = legenda_corredores() if corr_destaque else ([], [])
 ax.legend(handles=[Line2D([], [], color="#185FA5", lw=1)] + _hc,
           labels=["10% das células de maior risco"] + [l.replace(": ", ":\n").replace("; ", "\n") for l in _lc],
           loc="upper right", fontsize=7, frameon=True)
-eixos(ax); ax.text(0, -0.03, AVISO, transform=ax.transAxes, fontsize=7, color="#A32D2D", va="top")
+eixos(ax)   # origem dos dados: "Nota:" abaixo da Fonte, no texto do artigo
 salva(fig, "fig4_terreno_risco_cpc1", bbox_inches="tight")
 
 # Fig 5: curva de captura (a: curva inteira; b: detalhe dos primeiros 20% da área)
@@ -600,8 +600,7 @@ for (y, cor), p in zip(ys, pos):
     bx.annotate(f"{y:.0f}%", (10, y), (11.2, p), fontsize=8.5, color=cor, fontweight="bold",
                 va="center", path_effects=H, arrowprops=dict(arrowstyle="-", color=cor, lw=0.6))
 fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=2, fontsize=7.5, frameon=False,
-           bbox_to_anchor=(0.5, 0.085), handlelength=3.2)
-fig.text(0.01, 0.005, AVISO, fontsize=6.5, color="#A32D2D")
-fig.tight_layout(rect=[0, 0.2, 1, 1]); salva(fig, "fig5_validacao_cpc1")
+           bbox_to_anchor=(0.5, 0.01), handlelength=3.2)
+fig.tight_layout(rect=[0, 0.14, 1, 1]); salva(fig, "fig5_validacao_cpc1")
 
 print(json.dumps(resumo, ensure_ascii=False, indent=1))
