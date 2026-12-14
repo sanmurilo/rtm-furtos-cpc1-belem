@@ -56,6 +56,25 @@ python gerar_mapa_web.py saida_rtm docs
 - Validação: captura e PAI nos 10% de células de maior risco, comparação com mapa de calor (kernel gaussiano, h = 150 m) e Monte Carlo com 999 sorteios
 - Sementes do gerador pseudoaleatório: 2026 (repetição de referência) e 1 a 100 (robustez)
 
+## Onde cada trecho do código aparece no artigo
+
+Cada script traz, no cabeçalho e antes de cada bloco, um comentário `ARTIGO:` com a seção, a
+equação, a tabela ou a figura correspondente. Resumo para `rtm_cpc1_simulacao.py`:
+
+| Trecho do código | No artigo |
+|---|---|
+| Grade de 50 m e bairro de cada célula | Seção 3.2 e 3.5 (Figura 1) |
+| `EFEITO_SIMULADO`, `eta`, `lam`, `y_tr`, `y_va` | Seção 3.6, Equação 7 e Tabela 2 |
+| Escolha do raio por AIC (`RAIOS`, `aic`) | Seção 3.5, Equação 1 e Apêndice A.1 |
+| LASSO com validação cruzada espacial (`lasso`, `alphas`, `a_best`) | Seção 3.5, Equação 2 e Apêndice A.2 e A.3 |
+| 1º reajuste (`mf`, `tabela`, `sig`) | Seção 4.2, Equação 3 e Tabela 1 |
+| 2º reajuste, `rrs`, `pred` | Seção 4.3, Equação 4 e Apêndice A.6; Figura 4 |
+| Captura e PAI (`cap_rtm`, `t10_rtm`) | Seção 4.4, Equação 5; Figura 5 |
+| Mapa de calor (`kde`) | Seção 4.4, Apêndice A.4 |
+| Monte Carlo (`sims`, `p_mc`) | Seção 4.4, Apêndice A.5 |
+| Faixa dos corredores (`BUFFER_CORR`, `concentracao`) | Seção 4.1, Equação 6; Figura 3 |
+| `rtm_robustez_sementes.py` | Seção 4.6 e Tabela 2 |
+
 ## Dados
 
 | Dado | Fonte | Neste repositório |

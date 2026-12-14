@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+ARTIGO: seção 3.4 e Quadro 1 (feiras e praças levantadas manualmente).
 Preenche a latitude e a longitude que faltam nos arquivos de pontos manuais
 (dados/osm/fatores/feiras_manuais.csv, pracas_manuais.csv ...), usando o Nominatim (OpenStreetMap).
 

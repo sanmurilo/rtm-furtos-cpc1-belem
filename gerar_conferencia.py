@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+ARTIGO: seção 3.4 (conferência manual dos pontos dos fatores; não gera número do artigo).
 Gera material para CONFERIR os pontos dos fatores de risco (praças, bares, feiras etc.).
 
 Uso (na pasta D:\\Artigo_pmpa\\RTM):   python gerar_conferencia.py

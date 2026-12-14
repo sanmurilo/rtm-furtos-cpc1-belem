@@ -15,7 +15,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 instaladas = {f.name for f in font_manager.fontManager.ttflist}
 plt.rcParams["font.family"] = [f for f in ["Times New Roman", "Liberation Serif", "DejaVu Serif"]
                                if f in instaladas] or ["serif"]
-plt.rcParams["svg.fonttype"] = "none"          # texto continua texto no SVG (editável)
+plt.rcParams["svg.fonttype"] = "path"          # texto vira curvas no SVG: idêntico no Word e no PDF
 
 REAL = ("#E3F0DC", "#3B6D11")       # preenchimento, borda
 SIMU = ("#FBE3D0", "#A8521B")

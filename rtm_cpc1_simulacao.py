@@ -18,13 +18,17 @@ VIAS PRINCIPAIS reais do OpenStreetMap substituem as fictícias automaticamente.
 Para dados reais, substitua as funções simular_fatores() e simular_furtos() pela
 leitura dos seus arquivos (pontos em SIRGAS 2000) — o resto do pipeline não muda.
 
-Etapas:
-  1. Grade de 50 m dentro do CPC I, com o bairro de cada célula
-  2. Fatores candidatos (8) — aqui simulados
-  3. Melhor raio por fator (50–300 m) por AIC
-  4. LASSO Poisson (bairro como controle não penalizado), alpha por CV em blocos espaciais
-  5. Reajuste Poisson -> RRV e IC 95%
-  6. Terreno de risco, validação (captura, PAI) vs. mapa de calor e teste de Monte Carlo
+Etapas e onde estão no artigo (Revista Tópicos; "Eq." = equação numerada; "Ap." = Apêndice A):
+  1. Grade de 50 m dentro do CPC I, com o bairro de cada célula ........ seção 3.2 e 3.5 (Fig. 1, caixa 2)
+  2. Fatores candidatos (8): 7 reais + iluminação simulada .............. seção 3.3, 3.4, Quadro 1, Fig. 3
+  2b. Furtos simulados (mecanismo gerador) ............................. seção 3.6, Eq. 7, Tabela 2 (Fig. 1, caixa 3)
+  3. Melhor raio por fator (50–300 m) por AIC ........................... seção 3.5, Eq. 1 e Ap. A.1 (Fig. 1, caixa 4)
+  4. LASSO Poisson (bairro não penalizado), alpha por CV em blocos de 1 km  seção 3.5, Eq. 2 e Ap. A.3
+  5. Reajuste Poisson -> RRV e IC 95% ................................... seção 4.2, Eq. 3, Tabela 1
+  6. Terreno de risco (RRS) .............................................. seção 4.3, Eq. 4, Fig. 4
+     Validação (captura, PAI) vs. mapa de calor e teste de Monte Carlo .. seção 4.4, Eq. 5, Ap. A.2, A.4, A.5, A.6, Fig. 5
+     Corredores viários (quociente de localização) ..................... seção 4.1, Eq. 6, Fig. 3
+Para as 100 repetições (seção 4.6, Tabela 2) veja rtm_robustez_sementes.py.
 """
 import os, sys, json
 import numpy as np
@@ -39,7 +43,7 @@ import statsmodels.api as sm
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-plt.rcParams["svg.fonttype"] = "none"   # texto do SVG continua texto
+plt.rcParams["svg.fonttype"] = "path"   # texto do SVG vira curvas: renderização idêntica no Word e no PDF
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch
 from matplotlib.lines import Line2D
@@ -54,10 +58,12 @@ CEL = 50.0
 from matplotlib import font_manager as _fm
 _inst = {_f.name for _f in _fm.fontManager.ttflist}
 plt.rcParams['font.family'] = [_n for _n in ('Times New Roman', 'Liberation Serif', 'DejaVu Serif') if _n in _inst] or ['serif']
-plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
+plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
 
 # --------------------------------------------------------------------------
 # 1. Geometria real: CPC I e seus bairros, projetados para UTM 22S
+#    ARTIGO: seção 3.2 (área de estudo: 27 bairros, 96,7 km² em UTM 22 Sul/SIRGAS 2000)
+#            e seção 3.5 (grade de 50 m, N = 38.687 células; Fig. 1, caixa 2).
 # --------------------------------------------------------------------------
 to_utm = Transformer.from_crs("EPSG:4674", "EPSG:31982", always_xy=True).transform
 cpc = [shape(s.__geo_interface__) for s in shapefile.Reader(shp=open(f"{D}/cpc1/CPC1.shp", "rb")).shapes()]
@@ -92,6 +98,9 @@ print(f"células de {CEL:.0f} m: {N}")
 
 # --------------------------------------------------------------------------
 # 2. Mundo SIMULADO: centralidade por bairro, corredores e fatores
+#    ARTIGO: seção 3.3 e 3.4 (dados reais x simulados; Quadro 1). A centralidade c_b(i) é a
+#    da Eq. 7 (3,0 em Campina a 0,35 em Curió-Utinga). Só o trecho mal iluminado é fator simulado
+#    quando os arquivos reais de dados/osm/fatores/ existem; os demais são lidos adiante.
 # --------------------------------------------------------------------------
 CENTRAL = {"Campina": 3.0, "Reduto": 2.6, "Nazaré": 2.6, "Umarizal": 2.4, "Batista Campos": 2.2,
            "São Brás": 2.4, "Cidade Velha": 2.0, "Marco": 1.8, "Pedreira": 1.8, "Guamá": 1.7,
@@ -164,7 +173,7 @@ def desenha_corredores(ax, z=7):
             ax.plot(*p.xy, color=C_CORR, lw=1.9, alpha=0.55, solid_capstyle="round", solid_joinstyle="round", zorder=z + 0.1)
         maior = max(partes, key=lambda p: p.length)
         m = maior.interpolate(0.5, normalized=True)
-        ax.text(m.x, m.y, str(k), fontsize=6.5, color="white", weight="bold", ha="center", va="center",
+        ax.text(m.x, m.y, str(k), fontsize=9, color="white", weight="bold", ha="center", va="center",
                 zorder=z + 0.3, bbox=dict(boxstyle="circle,pad=0.2", fc=C_CORR, ec="white", lw=0.6))
 
 def legenda_corredores():
@@ -234,6 +243,15 @@ def contagem(pts, r, peso=None):
         return np.array([len(x) for x in viz])
     return np.array([peso[x].sum() if x else 0.0 for x in viz])
 
+# ===== ARTIGO: seção 3.6, Eq. 7 e Tabela 2 (colunas "Raio simulado" e "RRV simulado") =====
+# y_i ~ Poisson(tau * lambda_i^sim);  ln lambda_i^sim = beta0^sim + theta*ln c_b(i) + sum_k beta_k^sim x_ik^sim + eps_i
+#   theta = 0,55 ....... "0.55 * np.log(cent)" na linha de eta
+#   eps_i ~ N(0; 0,25²)  "rng.normal(0, 0.25, N)" (o MESMO eps vale no treino e na validação)
+#   beta_k^sim ......... EFEITO_SIMULADO (RRV = e^beta: 0,95 -> 2,59; 0,55 -> 1,73; 0,40 -> 1,49; 0,35 -> 1,42; 0,25 -> 1,28)
+#   beta_k^sim = 0 ..... escola, agência bancária e praça (ficam fora de EFEITO_SIMULADO)
+#   x_ik^sim ........... dist[fator] <= raio simulado (Eq. 1 aplicada ao mundo simulado)
+#   beta0^sim .......... fixado por "lam *= FURTOS_ANO_CPC1 / lam.sum()" (total esperado do treino = 18.291)
+#   tau ................ 1 no treino (y_tr) e 1/2 na validação (y_va = Poisson(0,5 * lam))
 # modelo verdadeiro (desconhecido pelo analista): efeitos que a simulação "planta" nos furtos.
 # Definidos na mesma escala dos dados levantados (bares em polos, farmácias agrupadas a 100 m...).
 # Fatores fora desta lista (escola, agência, praça) NÃO têm efeito: servem para testar se o
@@ -261,6 +279,10 @@ print(f"furtos simulados: treino {y_tr.sum()}, validação {y_va.sum()}")
 
 # --------------------------------------------------------------------------
 # 3. Operacionalização: melhor raio por fator (AIC)
+#    ARTIGO: seção 3.5, Eq. 1 (x_ik = 1[d_ik <= r_k]) e Ap. A.1 (AIC = 2q - 2 ln L).
+#    Para cada fator, isolado, ajusta-se Poisson com intercepto + o fator + dummies de bairro no
+#    período de TREINO, para r em {50, 100, ..., 300 m}; vale o raio de menor AIC.
+#    (Fatores "Bar" soltos usam densidade: cnt >= corte; os polos de bares usam proximidade.)
 # --------------------------------------------------------------------------
 B = np.zeros((N, len(NOMES) - 1))                       # dummies de bairro (ref. = 1º)
 for j in range(1, len(NOMES)):
@@ -289,6 +311,9 @@ K = X.shape[1]
 
 # --------------------------------------------------------------------------
 # 4. LASSO Poisson — bairro e intercepto não penalizados; CV em blocos de ~1 km
+#    ARTIGO: seção 3.5, Eq. 2 (modelo de Poisson com bairro) e Ap. A.2 (log-verossimilhança) e
+#    A.3 (LASSO: -l/N + alpha * soma|beta_k|; P1 = 1 só nos fatores). Validação cruzada em 5 dobras
+#    de blocos de 1 km (as dobras são espaciais); alpha pela regra de 1 erro-padrão.
 # --------------------------------------------------------------------------
 from glum import GeneralizedLinearRegressor
 XB = np.c_[X, B]
@@ -318,6 +343,9 @@ sel = [i for i in range(K) if abs(ml.coef_[i]) > 1e-6]
 
 # --------------------------------------------------------------------------
 # 5. Reajuste e RRV
+#    ARTIGO: seção 4.2, Eq. 3 (RRV = e^beta; IC 95% = e^(beta ± 1,96 EP), erro-padrão de Wald
+#    não robusto) e Tabela 1. Este é o 1º reajuste (todos os fatores mantidos pelo LASSO);
+#    dele saem RRV, IC e p da Tabela 1 e a lista "sig" (p < 0,05) = conjunto S do artigo.
 # --------------------------------------------------------------------------
 Zs = sm.add_constant(np.c_[X[:, sel], B])
 mf = sm.GLM(y_tr, Zs, family=sm.families.Poisson()).fit()
@@ -338,25 +366,29 @@ descart = [nomes[i] for i in range(K) if i not in sig]
 
 # --------------------------------------------------------------------------
 # 6. Terreno de risco (só fatores ambientais) e validação
+#    ARTIGO: seção 4.3 (Eq. 4, RRS; Fig. 4) e seção 4.4 (Eq. 5, captura e PAI; Fig. 5;
+#    Ap. A.4 mapa de calor, A.5 Monte Carlo e A.6 escore "RTM + bairro").
+#    O 2º reajuste, só com os fatores de S, dá os coeficientes de RRS e do escore.
 # --------------------------------------------------------------------------
 Zs = sm.add_constant(np.c_[X[:, sig], B])
-mf = sm.GLM(y_tr, Zs, family=sm.families.Poisson()).fit()
+mf = sm.GLM(y_tr, Zs, family=sm.families.Poisson()).fit()        # 2º reajuste (só o conjunto S)
 beta_f = mf.params[1:1 + len(sig)]
-rrs = np.exp(X[:, sig] @ beta_f)                       # risco relativo ambiental composto
-pred = np.exp(Zs @ mf.params)                          # previsão completa (com bairro)
+rrs = np.exp(X[:, sig] @ beta_f)                       # Eq. 4: RRS_i = exp(soma_{k em S} beta_k x_ik)
+pred = np.exp(Zs @ mf.params)                          # Ap. A.6: lambda_i = exp(b0 + soma beta_k x_ik + soma gamma_b z_ib)
 ordem = np.argsort(-rrs)
-cap_rtm = np.cumsum(y_va[ordem]) / y_va.sum()
+cap_rtm = np.cumsum(y_va[ordem]) / y_va.sum()          # Eq. 5: C(a) = furtos de validação nas células T_a / total
 raster = np.zeros(GX.shape); raster[dentro] = y_tr
-kde = gaussian_filter(raster, 3)[dentro]
+kde = gaussian_filter(raster, 3)[dentro]               # Ap. A.4: núcleo gaussiano, h = 3 células = 150 m (sem o fator 1/(2*pi*h²*J): não muda a ordem)
 cap_kde = np.cumsum(y_va[np.argsort(-kde)]) / y_va.sum()
 cap_full = np.cumsum(y_va[np.argsort(-pred)]) / y_va.sum()
-k10 = int(0.10 * N)
+k10 = int(0.10 * N)                                     # a = 10% das células (Eq. 5); PAI = C(a)/a abaixo
 t10_rtm, t10_kde, t10_full = cap_rtm[k10 - 1], cap_kde[k10 - 1], cap_full[k10 - 1]
-# Monte Carlo: furtos de validação sorteados ao acaso entre as células (999 vezes)
+# Monte Carlo (Ap. A.5): M = 999 sorteios; p = (1 + #{C_m >= C_obs}) / (M + 1). Nulo = furtos uniformes nas células.
 top = np.zeros(N, bool); top[ordem[:k10]] = True
 sims = np.array([top[rng.integers(0, N, y_va.sum())].mean() for _ in range(999)])
 p_mc = (1 + (sims >= t10_rtm).sum()) / 1000
 # ---------------------------------------------------------------- corredores: o que há dentro deles
+# ARTIGO: seção 4.1 e Eq. 6, Q_k = (n_k^F / n_k) / (A^F / A): "concentracao" abaixo.
 # Faixa de BUFFER_CORR m de cada lado dos 4 corredores da Figura 2. Compara a parcela de cada fator
 # dentro da faixa com a parcela da ÁREA que a faixa ocupa (concentração = % do fator / % da área).
 BUFFER_CORR = 100
@@ -384,6 +416,7 @@ if corr_destaque:
     for l in linhas_c:
         print(f"  {l['fator']:22s} {l['na_faixa']:4d} de {l['total']:4d} ({l['pct']:5.1f}%)  concentração {l['concentracao']}x")
 
+# resumo.json reúne os números citados no artigo (seções 4.1 a 4.4, Tabela 1 e resultado da repetição de referência)
 resumo = {"bairros": len(NOMES), "area_km2": round(area_poly.area / 1e6, 1), "celulas": int(N),
           "furtos_treino": int(y_tr.sum()), "furtos_validacao": int(y_va.sum()),
           "corredores": corredores_resumo,
@@ -443,6 +476,8 @@ json.dump(_mapa, open(f"{OUT}/mapa_dados.json", "w", encoding="utf-8"), ensure_a
 
 # --------------------------------------------------------------------------
 # Figuras (sem título: o título vai no texto, padrão ABNT)
+#   fig3_fatores_cpc1  = Figura 3 (seção 4.1) | fig4_terreno_risco_cpc1 = Figura 4 (seção 4.3)
+#   fig5_validacao_cpc1 = Figura 5 (seção 4.4). A Figura 1 é fluxograma_metodologia.py e a 2, Figura2_Mapa_CPC_I_script.py.
 # --------------------------------------------------------------------------
 def _rotulo(f):
     return "polos de bares" if f in POLOS else f.lower()
@@ -501,8 +536,8 @@ def eixos(ax, margem=500):
         p = np.array([to_utm(lon_c + d, v) for d in tt]); ax.plot(p[:, 0], p[:, 1], color="#7F7F7F", lw=0.3,
                                                                     ls=(0, (2, 3)), alpha=0.7, zorder=1.5)
     ax.set_xlim(X0, X1); ax.set_ylim(Y0, Y1)
-    ax.set_xticks(xt); ax.set_xticklabels([_dms(v, False) for v in lons], fontsize=6)
-    ax.set_yticks(yt); ax.set_yticklabels([_dms(v, True) for v in lats], fontsize=6, rotation=90, va="center")
+    ax.set_xticks(xt); ax.set_xticklabels([_dms(v, False) for v in lons], fontsize=9)
+    ax.set_yticks(yt); ax.set_yticklabels([_dms(v, True) for v in lats], fontsize=9, rotation=90, va="center")
     ax.tick_params(top=True, right=True, labeltop=True, labelright=True, length=2.5, width=0.5, direction="in", pad=2)
     for lbl in ax.get_yticklabels(): lbl.set_rotation(90)
     for sp in ax.spines.values(): sp.set_visible(True); sp.set_linewidth(0.8)
@@ -510,18 +545,18 @@ def eixos(ax, margem=500):
     from shapely.geometry import box
     cantos = [(X0 + 350, Y1 - 900), (X1 - 3200, Y0 + 350), (X0 + 350, Y0 + 350), (X1 - 3200, Y1 - 900)]
     for cx, cy in cantos:
-        if not box(cx - 100, cy - 150, cx + 2950, cy + 750).intersects(area_poly):
+        if not box(cx - 100, cy - 150, cx + 3100, cy + 950).intersects(area_poly):
             break
     ax.plot([cx, cx + 1000], [cy, cy], color="black", lw=2.2, solid_capstyle="butt", zorder=9)
     ax.plot([cx + 1000, cx + 2000], [cy, cy], color="white", lw=2.2, solid_capstyle="butt", zorder=9)
     ax.plot([cx, cx + 2000], [cy, cy], color="black", lw=0.4, zorder=9.1)
     for k, t in ((0, "0"), (1000, "1"), (2000, "2 km")):
-        ax.text(cx + k, cy + 120, t, ha="center", va="bottom", fontsize=6.5, zorder=9)
-    ax.annotate("N", xy=(cx + 2800, cy + 700), xytext=(cx + 2800, cy + 30), ha="center", va="bottom",
-                fontsize=7, weight="bold", zorder=9,
-                arrowprops=dict(arrowstyle="-|>", color="black", lw=0.8))
+        ax.text(cx + k, cy + 120, t, ha="center", va="bottom", fontsize=9, zorder=9)
+    ax.annotate("N", xy=(cx + 3050, cy + 750), xytext=(cx + 3050, cy + 30), ha="center", va="bottom",
+                fontsize=10, weight="bold", zorder=9,
+                arrowprops=dict(arrowstyle="-|>", color="black", lw=1.0))
 
-# Fig 2: fatores
+# Figura 3 do artigo: fatores de risco e corredores
 fig, ax = plt.subplots(figsize=(6.3, 6.0))
 for _, g in cpc_named:
     for p in getattr(g, "geoms", [g]):
@@ -536,11 +571,11 @@ MK = {"Parada de ônibus": ("s", "#185FA5", 9), "Bar": ("o", "#D85A30", 6), "Far
       "Trecho mal iluminado": ("x", "#2C2C2A", 10), "Praça": ("v", "#639922", 10)}
 for k, pts in fatores.items():
     m, c, s = MK[k]
-    ax.scatter(pts[:, 0], pts[:, 1], marker=m, c=c, s=s * (2.2 if k in POLOS else 1), lw=0.8 if m == "x" else 0,
+    ax.scatter(pts[:, 0], pts[:, 1], marker=m, c=c, s=s * 1.25 * (2.2 if k in POLOS else 1), lw=1.0 if m == "x" else 0,
                label="Polo de bares\n(3 ou mais bares em 200 m)" if k in POLOS else k, zorder=6)
 desenha_corredores(ax, z=6.5)
 _hc, _lc = legenda_corredores() if corr_destaque else ([], [])
-ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), frameon=False, fontsize=8, markerscale=1.4,
+ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), frameon=False, fontsize=11, markerscale=1.3,
           handles=ax.get_legend_handles_labels()[0] + ([Line2D([], [], color="#C9C6BD", lw=3)] if MOSTRAR_VIAS else []) + _hc,
           labels=ax.get_legend_handles_labels()[1]
           + (["Via principal (OSM)" if usa_vias_osm else "Corredor viário (fictício)"] if MOSTRAR_VIAS else [])
@@ -548,24 +583,33 @@ ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), frameon=False, fontsize=8
 eixos(ax)   # origem dos dados: "Nota:" abaixo da Fonte, no texto do artigo
 salva(fig, "fig3_fatores_cpc1", bbox_inches="tight")
 
-# Fig 3: terreno de risco
+# Figura 4 do artigo: terreno de risco RRS (Eq. 4) e 10% das células de maior risco
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Patch
 fig, ax = plt.subplots(figsize=(6.3, 6.0))
 R = np.full(GX.shape, np.nan); R[dentro] = rrs
+R[R <= 1.0 + 1e-9] = np.nan                      # risco de base: sem fator de exposição
+for _, g in cpc_named:
+    for p in getattr(g, "geoms", [g]):
+        ax.fill(*p.exterior.xy, color="#ECE9DF", zorder=1)
+_cm = LinearSegmentedColormap.from_list("rtm", plt.cm.YlOrRd(np.linspace(0.14, 1, 256)))
 im = ax.imshow(R, origin="lower", extent=[xs[0] - CEL/2, xs[-1] + CEL/2, ys[0] - CEL/2, ys[-1] + CEL/2],
-               cmap="YlOrRd", zorder=2, interpolation="nearest")
+               cmap=_cm, vmin=1, zorder=2, interpolation="nearest")
 contorno(ax)
 T = np.zeros(GX.shape); T[dentro] = top
-ax.contour(xs, ys, T, levels=[0.5], colors="#185FA5", linewidths=0.6, zorder=6)
+ax.contour(xs, ys, T, levels=[0.5], colors="#185FA5", linewidths=0.9, zorder=6)
 desenha_corredores(ax, z=7)
-cb = fig.colorbar(im, ax=ax, shrink=0.7, pad=0.07); cb.set_label("Risco relativo composto (vezes o risco de base)")
+cb = fig.colorbar(im, ax=ax, shrink=0.7, pad=0.07)
+cb.set_label("Risco relativo composto (vezes o risco de base)", fontsize=11); cb.ax.tick_params(labelsize=10)
 _hc, _lc = legenda_corredores() if corr_destaque else ([], [])
-ax.legend(handles=[Line2D([], [], color="#185FA5", lw=1)] + _hc,
-          labels=["10% das células de maior risco"] + [l.replace(": ", ":\n").replace("; ", "\n") for l in _lc],
-          loc="upper right", fontsize=7, frameon=True)
+ax.legend(handles=[Line2D([], [], color="#185FA5", lw=1.4), Patch(fc="#ECE9DF", ec="#8C8C8C", lw=0.5)] + _hc,
+          labels=["10% das células de maior risco", "Células sem fator de risco\n(escore = 1)"] + [l.replace(": ", ":\n").replace("; ", "\n") for l in _lc],
+          loc="upper center", bbox_to_anchor=(0.5, -0.045), ncol=3, fontsize=9.5, frameon=False,
+          columnspacing=1.6, handlelength=2.2)
 eixos(ax)   # origem dos dados: "Nota:" abaixo da Fonte, no texto do artigo
 salva(fig, "fig4_terreno_risco_cpc1", bbox_inches="tight")
 
-# Fig 5: curva de captura (a: curva inteira; b: detalhe dos primeiros 20% da área)
+# Figura 5 do artigo: curva de captura C(a) (Eq. 5) das três ordenações: RTM, RTM + bairro (A.6) e mapa de calor (A.4)
 area = np.arange(1, N + 1) / N * 100
 import matplotlib.patheffects as pe
 H = [pe.withStroke(linewidth=3, foreground="white")]
@@ -574,22 +618,22 @@ CURVAS = [  # (rótulo da legenda, curva, valor aos 10%, cor, estilo, espessura)
     ("RTM (só fatores do ambiente)", cap_rtm, t10_rtm, "#1F4E8C", "-", 2.4),
     ("Mapa de calor (furtos do período anterior)", cap_kde, t10_kde, "#3B8E2E", (0, (6, 2, 1.5, 2)), 2.0),
 ]
-fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.2, 3.7), gridspec_kw={"width_ratios": [1.15, 1]})
+fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.2, 4.5), gridspec_kw={"width_ratios": [1.15, 1]})
 for a in (ax, bx):
     a.plot(area, area, color="#444441", lw=1, ls=":", label="Acaso (células escolhidas ao acaso)")
     for rot, cur, _, cor, ls, lw in CURVAS:
         a.plot(area, cur * 100, color=cor, lw=lw, ls=ls, label=rot)
     a.axvline(10, color="#9C9A92", lw=0.9, ls="-", zorder=0)
-    a.grid(color="#ECEAE3", lw=0.6); a.set_axisbelow(True)
+    a.grid(color="#ECEAE3", lw=0.6); a.set_axisbelow(True); a.tick_params(labelsize=10)
 ax.set_xlim(0, 100); ax.set_ylim(0, 100)
-ax.set_xlabel("% da área do CPC I\n(células ordenadas do maior para o menor risco)")
-ax.set_ylabel("% dos furtos de validação captados")
+ax.set_xlabel("% da área do CPC I\n(células ordenadas do maior para o menor risco)", fontsize=10)
+ax.set_ylabel("% dos furtos de validação captados", fontsize=10)
 ax.add_patch(plt.Rectangle((0, 0), 20, 45, fill=False, ec="#444441", lw=0.8, ls="--"))
-ax.text(21, 3, "detalhe em (b)", fontsize=7, color="#444441")
-ax.set_title("(a) Curva completa", fontsize=9, loc="left")
+ax.text(21, 3, "detalhe em (b)", fontsize=9, color="#444441")
+ax.set_title("(a) Curva completa", fontsize=11, loc="left")
 bx.set_xlim(0, 20); bx.set_ylim(0, 45)
-bx.set_xlabel("% da área do CPC I")
-bx.set_title("(b) Detalhe dos primeiros 20% da área", fontsize=9, loc="left")
+bx.set_xlabel("% da área do CPC I", fontsize=10)
+bx.set_title("(b) Detalhe dos primeiros 20% da área", fontsize=11, loc="left")
 ys = sorted([(v * 100, cor) for _, _, v, cor, _, _ in CURVAS] + [(10.0, "#444441")], reverse=True)
 pos = []
 for y, _ in ys:                                   # rótulos sem sobreposição
@@ -597,10 +641,10 @@ for y, _ in ys:                                   # rótulos sem sobreposição
     pos.append(p)
 for (y, cor), p in zip(ys, pos):
     bx.scatter([10], [y], color=cor, s=22, zorder=5, edgecolor="white", lw=0.6)
-    bx.annotate(f"{y:.0f}%", (10, y), (11.2, p), fontsize=8.5, color=cor, fontweight="bold",
+    bx.annotate(f"{y:.0f}%", (10, y), (11.2, p), fontsize=10.5, color=cor, fontweight="bold",
                 va="center", path_effects=H, arrowprops=dict(arrowstyle="-", color=cor, lw=0.6))
-fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=2, fontsize=7.5, frameon=False,
-           bbox_to_anchor=(0.5, 0.01), handlelength=3.2)
-fig.tight_layout(rect=[0, 0.14, 1, 1]); salva(fig, "fig5_validacao_cpc1")
+fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=1, fontsize=10, frameon=False,
+           bbox_to_anchor=(0.5, 0.005), handlelength=3.2)
+fig.tight_layout(rect=[0, 0.19, 1, 1]); salva(fig, "fig5_validacao_cpc1")
 
 print(json.dumps(resumo, ensure_ascii=False, indent=1))

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+ARTIGO: seção 3.4 e Quadro 1 (fator bar; Receita Federal/CNPJ, CNAE 5611-2/04 e 5611-2/05; polos de bares) e seção 3.3 (LGPD: só coordenadas e contagens são publicadas).
 Bares OFICIAIS (cadastro de CNPJ da Receita Federal) da área do CPC I, com coordenadas.
 
 Uso (na pasta D:\\Artigo_pmpa\\RTM):

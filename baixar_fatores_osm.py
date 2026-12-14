@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+ARTIGO: seção 3.4 e Quadro 1 (farmácia, escola, feira/mercado e praça, do OpenStreetMap).
 Baixa do OpenStreetMap os FATORES DE RISCO da área do CPC I e salva um CSV por fator.
 
 Uso (na pasta D:\\Artigo_pmpa\\RTM):

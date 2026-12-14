@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+ARTIGO: seção 3.4 e Quadro 1 (limpeza e agrupamento dos fatores: farmácias a 100 m, escolas a 150 m, polos de bares); Figura 1, caixa 2.
 Limpa os fatores baixados do OpenStreetMap (baixar_fatores_osm.py) antes da modelagem.
 
 Uso (na pasta D:\\Artigo_pmpa\\RTM):   python limpar_fatores.py

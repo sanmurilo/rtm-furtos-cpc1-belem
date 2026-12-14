@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+ARTIGO: seção 3.4 e Quadro 1 (fator agência bancária; fonte Banco Central do Brasil). Alimenta as Figuras 3 e 4 e a Tabela 1.
 Agências bancárias OFICIAIS (Banco Central) da área do CPC I, com coordenadas.
 
 Uso (na pasta D:\\Artigo_pmpa\\RTM):

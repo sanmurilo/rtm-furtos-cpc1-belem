@@ -1,3 +1,4 @@
+# ARTIGO: Figura 2 (seção 3.2, área de estudo) e, em parte, a Figura 3 (corredores viários numerados 1 a 4).
 # Figura 2: localização da área do CPC I em Belém-PA (layout cartográfico estilo QGIS).
 # Uso: python Figura2_Mapa_CPC_I_script.py [CPC1.shp] [saida.png|saida.svg]
 # Sem argumentos, usa dados/cpc1/CPC1.shp e grava Figura2_Mapa_CPC_I.png e .svg nesta pasta.
@@ -153,7 +154,7 @@ if os.path.exists(VIAS):
             nome_curto = nm_c.replace('Avenida', 'Av.').replace('Travessa', 'Tv.').replace('Rodovia', 'Rod.')
             if ROTULAR_CORREDORES == 'numero':
                 num_corr += 1
-                ax.text(mid.x, mid.y, str(num_corr), fontsize=5.2, color='white', weight='bold', ha='center',
+                ax.text(mid.x, mid.y, str(num_corr), fontsize=7, color='white', weight='bold', ha='center',
                         va='center', zorder=9, bbox=dict(boxstyle='circle,pad=0.18', fc=C_CORR, ec='white', lw=0.5))
                 lista_corr.append(f'{num_corr}  {nome_curto}')
             else:
@@ -164,38 +165,38 @@ if os.path.exists(VIAS):
                 ax.text(mid.x, mid.y, nome_curto, fontsize=4.6, color=C_CORR, rotation=ang, rotation_mode='anchor',
                         ha='center', va='bottom', path_effects=[pe.withStroke(linewidth=1.4, foreground='white')], zorder=8)
     if lista_corr:
-        ax.text(0.985, 0.235, 'Corredores viários\n' + '\n'.join(lista_corr), transform=ax.transAxes, fontsize=5.0, multialignment='left',
+        ax.text(0.985, 0.235, 'Corredores viários\n' + '\n'.join(lista_corr), transform=ax.transAxes, fontsize=7, multialignment='left',
                 ha='right', va='bottom', linespacing=1.35, zorder=10,
                 bbox=dict(boxstyle='square,pad=0.45', fc='white', ec='#7F7F7F', lw=0.5))
 
 # rótulos dos bairros do CPC I
 halo = [pe.withStroke(linewidth=1.2, foreground='white')]
 NUDGE = {'Reduto': (0.0004, 0.0003), 'Campina': (-0.0015, 0.0), 'Cidade Velha': (-0.0012, 0.0006),
-         'Batista Campos': (-0.0012, -0.0006), 'Cremação': (0.0022, 0.0008), 'Barreiro': (-0.0025, 0.0),
+         'Batista Campos': (-0.0012, -0.0006), 'Cremação': (0.0012, 0.0014), 'Barreiro': (-0.0040, 0.0),
          'Sacramenta': (0.0025, -0.0008), 'Castanheira': (-0.0012, -0.0012),
-         'Montese (Terra Firme)': (0.0, 0.0), 'Canudos': (0.0008, -0.0004), 'São Brás': (-0.0006, 0.0), 'Curió-Utinga': (0.004, 0.004), 'Universitário': (0.003, -0.004)}
+         'Montese (Terra Firme)': (0.0, 0.0), 'Canudos': (-0.0010, -0.0008), 'São Brás': (-0.0006, 0.0), 'Curió-Utinga': (0.004, 0.004), 'Universitário': (0.003, -0.004)}
 for nm, g in cpc_named:
     p = g.representative_point() if nm not in ('Curió-Utinga', 'Universitário') else g.centroid
     dx, dy = NUDGE.get(nm, (0, 0))
     label = 'Terra Firme' if nm.startswith('Montese') else nm
     small = g.area < 1.2e-4
     ax.text(p.x + dx, p.y + dy, label.replace(' ', '\n') if (len(label) > 9 and not small) or label in ('Cidade Velha', 'Batista Campos', 'São Brás') else label,
-            fontsize=4.6 if small else 5.4, ha='center', va='center', color='#1E3D1E',
+            fontsize=5.4 if small else 6.3, ha='center', va='center', color='#1E3D1E',
             path_effects=halo, zorder=7, linespacing=0.9)
 
 # rótulos de contexto
 def lab(x, y, s, **kw):
     ax.text(x, y, s, zorder=8, path_effects=halo, **kw)
-lab(-48.5115, -1.434, 'Baía do Guajará', fontsize=6.2, style='italic', color='#2B5C8A', ha='center', va='center', rotation=84)
-lab(-48.440, -1.488, 'Rio Guamá', fontsize=6.5, style='italic', color='#2B5C8A', ha='center')
-lab(-48.385, -1.380, 'ANANINDEUA', fontsize=5.5, color='#6E6E6E', ha='center')
-lab(-48.428, -1.360, 'BELÉM', fontsize=6, color='#4D4D4D', ha='center', weight='bold')
+lab(-48.5115, -1.434, 'Baía do Guajará', fontsize=8, style='italic', color='#2B5C8A', ha='center', va='center', rotation=84)
+lab(-48.440, -1.488, 'Rio Guamá', fontsize=8.5, style='italic', color='#2B5C8A', ha='center')
+lab(-48.385, -1.380, 'ANANINDEUA', fontsize=7.5, color='#6E6E6E', ha='center')
+lab(-48.428, -1.360, 'BELÉM', fontsize=8, color='#4D4D4D', ha='center', weight='bold')
 
 ax.set_xlim(X0, X1); ax.set_ylim(Y0, Y1); ax.set_aspect(asp)
 xt = [-(48 + m / 60) for m in (32, 30, 28, 26, 24, 22)]; yt = [-(1 + m / 60) for m in (29, 27, 25, 23, 21)]
-ax.set_xticks(xt); ax.set_xticklabels([dms(v, False) for v in xt], fontsize=6)
-ax.set_yticks(yt); ax.set_yticklabels([dms(v, True) for v in yt], fontsize=6, rotation=90, va='center')
-ax.set_yticklabels([dms(v, True) for v in yt], fontsize=6)
+ax.set_xticks(xt); ax.set_xticklabels([dms(v, False) for v in xt], fontsize=8)
+ax.set_yticks(yt); ax.set_yticklabels([dms(v, True) for v in yt], fontsize=8, rotation=90, va='center')
+ax.set_yticklabels([dms(v, True) for v in yt], fontsize=8)
 ax.tick_params(top=True, right=True, labeltop=True, labelright=True, length=2.5, width=0.5, direction='in', pad=2)
 for lbl in ax.get_yticklabels(which='both'):
     lbl.set_rotation(90)
@@ -210,29 +211,29 @@ for i in range(4):
     ax.add_patch(Rectangle((sx + i * seg, sy), seg, 0.0012, facecolor='black' if i % 2 == 0 else 'white',
                            edgecolor='black', lw=0.4, zorder=9))
 for i in (0, 2, 4):
-    ax.text(sx + i * seg, sy + 0.0022, str(i), fontsize=5.8, ha='center', zorder=9, path_effects=halo)
-ax.text(sx + 4 * seg + 0.0015, sy + 0.0005, 'km', fontsize=5.8, va='center', zorder=9, path_effects=halo)
+    ax.text(sx + i * seg, sy + 0.0022, str(i), fontsize=7.5, ha='center', zorder=9, path_effects=halo)
+ax.text(sx + 4 * seg + 0.0015, sy + 0.0005, 'km', fontsize=7.5, va='center', zorder=9, path_effects=halo)
 nx, ny = -48.377, -1.477
 ax.add_patch(MPoly([(nx, ny + 0.011), (nx - 0.0035, ny), (nx, ny + 0.003)], closed=True, facecolor='black', edgecolor='black', lw=0.4, zorder=9))
 ax.add_patch(MPoly([(nx, ny + 0.011), (nx + 0.0035, ny), (nx, ny + 0.003)], closed=True, facecolor='white', edgecolor='black', lw=0.4, zorder=9))
-ax.text(nx, ny + 0.0125, 'N', fontsize=7, ha='center', weight='bold', zorder=9, path_effects=halo)
+ax.text(nx, ny + 0.0125, 'N', fontsize=9.5, ha='center', weight='bold', zorder=9, path_effects=halo)
 
 # ---- mapas de localização ----
 def inset(rect, title):
     a = fig.add_axes(rect); a.set_xticks([]); a.set_yticks([])
     for s in a.spines.values():
         s.set_linewidth(0.6)
-    a.set_title(title, fontsize=6.5, pad=2)
+    a.set_title(title, fontsize=8.5, pad=2)
     return a
 
-a1 = inset([0.735, 0.655, 0.245, 0.28], 'Brasil')
+a1 = inset([0.735, 0.725, 0.245, 0.21], 'Brasil')
 a1.set_facecolor('white')
 for r, g in ufs:
     g2 = g.simplify(0.05)
     draw(a1, g2, facecolor=C_CPC if r['SIGLA_UF'] == 'PA' else '#E3E3E3', edgecolor='#7F7F7F', lw=0.25)
 a1.set_xlim(-74.5, -34); a1.set_ylim(-34.5, 6); a1.set_aspect('equal')
 
-a2 = inset([0.735, 0.325, 0.245, 0.28], 'Pará')
+a2 = inset([0.735, 0.485, 0.245, 0.21], 'Pará')
 for r, g in muns:
     g2 = g.simplify(0.01)
     draw(a2, g2, facecolor=C_CPC_EDGE if r['NM_MUN'] == 'Belém' else '#F4F1EA', edgecolor='#BDBDBD', lw=0.15)
@@ -240,10 +241,10 @@ pa = [g for r, g in ufs if r['SIGLA_UF'] == 'PA'][0].simplify(0.01)
 draw(a2, pa, facecolor='none', edgecolor='#4D4D4D', lw=0.5)
 a2.set_xlim(-59.2, -45.8); a2.set_ylim(-10.0, 2.8); a2.set_aspect('equal')
 bx, by = bel_mun.centroid.x, bel_mun.centroid.y
-a2.annotate('Belém', (bx, by), xytext=(bx - 4.2, by + 1.3), fontsize=6, arrowprops=dict(arrowstyle='-', lw=0.4))
+a2.annotate('Belém', (bx, by), xytext=(bx - 4.2, by + 1.3), fontsize=8, arrowprops=dict(arrowstyle='-', lw=0.4))
 
 # ---- legenda e créditos ----
-lg = fig.add_axes([0.735, 0.175, 0.245, 0.13]); lg.axis('off')
+lg = fig.add_axes([0.735, 0.32, 0.245, 0.13]); lg.axis('off')
 handles = [
     MPoly([[0, 0]], facecolor=C_CPC, edgecolor=C_CPC_EDGE, lw=1.0, label='Área do CPC I (bairros)'),
     MPoly([[0, 0]], facecolor=C_BEL, edgecolor='#B5B5B5', lw=0.4, label='Demais bairros de Belém'),
@@ -253,10 +254,10 @@ handles = [
 ]
 if tem_corredores:
     handles.append(Line2D([], [], color=C_CORR if CORREDORES else '#9C8F7A', lw=1.4, label='Corredores viários'))
-lg.legend(handles=handles, loc='upper left', fontsize=6, frameon=False, title='Legenda', title_fontsize=6.8,
+lg.legend(handles=handles, loc='upper left', fontsize=7.6, frameon=False, title='Legenda', title_fontsize=8.6,
           handlelength=1.6, handleheight=1.0, borderaxespad=0, labelspacing=0.3, alignment='left')
 fig.text(0.735, 0.02, 'Sistema de Referência Geográfica:\nSIRGAS 2000\nBase: IBGE (2022; 2024)\nÁrea do CPC I: elaborada pelo autor' + ('\nVias: OpenStreetMap (2026)' if tem_corredores else ''),
-        fontsize=5.6, va='bottom', linespacing=1.15)
+        fontsize=7, va='bottom', linespacing=1.15)
 lg.set_ylim(0, 1)
 
 for OUT in OUTS:

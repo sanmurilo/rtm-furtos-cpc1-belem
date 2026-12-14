@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """
+ARTIGO: seção 4.3 (o mapa interativo é citado ao fim dessa seção, junto à Figura 4).
 Mapa interativo do terreno de risco (Figura 4 do artigo) para o GitHub Pages.
 
 Lê saida_rtm/mapa_dados.json (gerado por rtm_cpc1_simulacao.py) e grava docs/index.html,

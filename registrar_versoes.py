@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+ARTIGO: declaração de reprodutibilidade (versões do Python e das bibliotecas; semente 2026 em rtm_cpc1_simulacao.py).
 Registra o ambiente usado para gerar os resultados (para a declaração de reprodutibilidade).
 
 Uso (na pasta D:\\Artigo_pmpa\\RTM):   python registrar_versoes.py

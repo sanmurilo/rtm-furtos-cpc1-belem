@@ -21,7 +21,7 @@ FIGS = {1: os.path.join(BASE, "Figura1_Fluxograma.png"),
         3: os.path.join(BASE, "saida_rtm", "fig3_fatores_cpc1.png"),
         4: os.path.join(BASE, "saida_rtm", "fig4_terreno_risco_cpc1.png"),
         5: os.path.join(BASE, "saida_rtm", "fig5_validacao_cpc1.png")}
-FIG_W = {1: 14.0, 2: 16.0, 3: 16.0, 4: 14.0, 5: 16.0}
+FIG_W = {1: 15.0, 2: 16.0, 3: 16.0, 4: 16.0, 5: 16.0}
 TNR = "Times New Roman"
 LARG7 = [2.9, 2.0, 2.0, 2.0, 3.2, 1.5, 2.4]            # Tabela 2 (100 repetições)
 LARG = {"Quadro": [3.4, 6.2, 6.4], "Tabela": [3.6, 3.8, 1.5, 2.5, 1.7, 1.9]}
@@ -237,6 +237,32 @@ def _imagem_eq(latex):
                                                        transparent=True); plt.close(fig)
     return arq
 
+def _latex_eq(latex):
+    """Compõe a equação com LaTeX de verdade (pdflatex, fonte Computer Modern) e devolve
+    (png, svg, largura_pt, altura_pt) ou None se o LaTeX não estiver disponível."""
+    import shutil, subprocess, tempfile, hashlib
+    if not shutil.which("pdflatex") or not shutil.which("pdftocairo"):
+        return None
+    tex = latex.replace("\\le ", "\\leq ").replace("\\ge ", "\\geq ")
+    chave = hashlib.md5(tex.encode("utf-8")).hexdigest()[:12]
+    pasta = os.path.join(tempfile.gettempdir(), "rtm_eq"); os.makedirs(pasta, exist_ok=True)
+    base = os.path.join(pasta, chave)
+    if not os.path.exists(base + ".svg"):
+        fonte = ("\\documentclass[12pt,border=2pt]{standalone}\n\\usepackage[utf8]{inputenc}\\usepackage[T1]{fontenc}"
+                 "\\usepackage{lmodern}\\usepackage{amsmath,amssymb}\n\\begin{document}\n$\\displaystyle " + tex + "$\n\\end{document}\n")
+        open(base + ".tex", "w", encoding="utf-8").write(fonte)
+        r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-output-directory", pasta, base + ".tex"],
+                           capture_output=True, cwd=pasta)
+        if r.returncode or not os.path.exists(base + ".pdf"):
+            return None
+        subprocess.run(["pdftocairo", "-svg", base + ".pdf", base + ".svg"], capture_output=True)
+        subprocess.run(["pdftocairo", "-png", "-r", "400", "-singlefile", base + ".pdf", base], capture_output=True)
+    info = subprocess.run(["pdfinfo", base + ".pdf"], capture_output=True, text=True).stdout
+    m = re.search(r"Page size:\s+([\d.]+) x ([\d.]+)", info)
+    if not m or not os.path.exists(base + ".png"):
+        return None
+    return base + ".png", base + ".svg", float(m.group(1)), float(m.group(2))
+
 def equacao(latex="", num=None):
     m = re.search(r"\\qquad\s*\((?:\\text\{)?([A-Z]?\.?\d+)\}?\)\s*$", latex)
     if m:
@@ -247,13 +273,27 @@ def equacao(latex="", num=None):
     p.paragraph_format.space_before = Pt(6); p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.first_line_indent = Cm(0); p.paragraph_format.line_spacing = 1.0
     p.add_run("\t")
-    om = _omml(latex)
-    if om is not None:
+    img = _latex_eq(latex) if os.environ.get("EQ_MODO", "latex") == "latex" else None
+    if img is not None:
+        png, svg, w_pt, h_pt = img
+        esc = min(1.0, 14.0 / (w_pt * 0.035278))          # cabe ao lado do número da equação
+        run = p.add_run()
+        shape = run.add_picture(png, width=Cm(w_pt * 0.035278 * esc), height=Cm(h_pt * 0.035278 * esc))
+        _anexa_svg(shape, svg)
+        subir = int(round((h_pt * esc / 2 - 3.5) * 2))       # meias-pontos: o número sobe até o meio da equação
+        om = None
+    else:
+        om = _omml(latex)
+    if img is not None:
+        pass
+    elif om is not None:
         p._p.append(om)
     else:
         p.add_run().add_picture(_imagem_eq(latex), height=Cm(1.0 if "frac" in latex or "sum" in latex else 0.6))
     if num:
         r = p.add_run(f"\t({num})"); r.font.name = TNR; r.font.size = Pt(12)
+        if img is not None and subir > 0:
+            pos = OxmlElement("w:position"); pos.set(qn("w:val"), str(subir)); r._r.get_or_add_rPr().append(pos)
 
 def figura(n):
     p = d.add_paragraph(style="Normal"); p.alignment = WD_ALIGN_PARAGRAPH.CENTER

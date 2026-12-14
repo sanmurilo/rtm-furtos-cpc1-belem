@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+ARTIGO: seção 3.4 e Quadro 1 (parada de ônibus) e Figura 2 / seção 4.1 (vias dos quatro corredores viários, Eq. 6).
 Baixa do OpenStreetMap as paradas de ônibus e as vias principais da área do CPC I.
 
 Uso (na pasta D:\\Artigo_pmpa\\RTM, a mesma do rtm_cpc1_simulacao.py):

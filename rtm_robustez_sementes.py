@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """
+ARTIGO: seção 4.6 e Tabela 2 (colunas 'RRV nas 100 repetições', 'No terreno (%)' e 'Cobertura do IC 95%'), além das capturas médias (RTM x mapa de calor) citadas nas seções 4.6 e 5.
 Robustez da simulação: roda rtm_cpc1_simulacao.py com 100 sementes diferentes
 (só o resumo, sem figuras) e resume quantas vezes cada fator entrou no terreno
 de risco, o RRV estimado, a cobertura do IC 95% e as métricas de validação.
