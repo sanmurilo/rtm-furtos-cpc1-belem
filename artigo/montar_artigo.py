@@ -331,11 +331,15 @@ while i < n:
         runs(p, a + ":", size=14, bold_all=True); runs(p, b, size=12, bold_all=True)
         estado = "autores"; i += 1; continue
     if estado == "autores" and not ln.startswith("##"):
-        nomes = [l for l in lines[i:i + 4] if l.strip() and not l.startswith("##")]
-        for k, nome in enumerate(nomes[:2], start=1):
+        j = i; nomes = []
+        while j < n and not lines[j].startswith("## RESUMO"):       # todos os autores, quantos houver
+            if lines[j].strip() and not lines[j].startswith(">"): nomes.append(lines[j])
+            j += 1
+        for nome in nomes:
+            mk = re.search(r"\[\^(\d+)\]", nome); k = int(mk.group(1)) if mk else None
             p = par(style="Normal", align=WD_ALIGN_PARAGRAPH.RIGHT, size=12, ls=1.0, after=0)
             runs(p, re.sub(r"\[\^\d+\]", "", limpar(nome)), size=12)
-            nota_rodape(p, notas[str(k)], k)
+            if k: nota_rodape(p, notas[str(k)], k)
         while i < n and not lines[i].startswith("## RESUMO"): i += 1
         estado = "resumo"; continue
     if ln.startswith("## RESUMO") or ln.startswith("## ABSTRACT"):
