@@ -28,12 +28,13 @@ ETAPAS = [
       "Limites dos bairros: IBGE  •  Total de furtos: SEGUP (18.291 em 2026)"], REAL, "3.3–3.4"),
     ("2. Tratamento dos dados",
      ["Limpeza e agrupamento dos fatores; polos de bares",
-      "Grade de 50 m (38.687 células); raio de 50 a 300 m escolhido pelo AIC (Eq. 1 e A.1)"], METO, "3.4–3.5"),
+      "Grade de 50 m (38.687 células) e exposição de cada célula aos fatores (Eq. 1)"], METO, "3.4–3.5"),
     ("3. Simulação dos furtos",
      ["Efeitos conhecidos para cinco fatores e nenhum efeito para três",
       "Trecho mal iluminado simulado; volume calibrado pelo total real (Eq. 7)"], SIMU, "3.6"),
     ("4. Modelagem",
-     ["Regressão de Poisson com controle por bairro (Eq. 2 e A.2)",
+     ["Raio de influência de cada fator (50 a 300 m) escolhido pelo AIC (Eq. A.1)",
+      "Regressão de Poisson com controle por bairro (Eq. 2 e A.2)",
       "Seleção por LASSO com validação cruzada espacial (Eq. A.3); reajuste e teste de Wald"], METO, "3.5"),
     ("5. Terreno de risco",
      ["Risco relativo de cada fator (RRV) e risco composto de cada célula (RRS) (Eq. 3–4)"], METO, "4.2–4.3"),
@@ -44,12 +45,12 @@ ETAPAS = [
      ["Comparação entre os efeitos estimados e os simulados"], SIMU, "4.6"),
 ]
 
-W, H = 16 / 2.54, 14.9 / 2.54          # compacta: cabe na mesma página do texto da 3.1
+W, H = 16 / 2.54, 15.35 / 2.54          # compacta: cabe na mesma página do texto da 3.1
 fig = plt.figure(figsize=(W, H))
-ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(1.2, 100.3); ax.axis("off")
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(-1.8, 100.3); ax.axis("off")
 
 x0, x1 = 11, 84                    # caixa principal
-alt = {1: 8.0, 2: 11.4}             # altura conforme o número de linhas
+alt = {1: 8.0, 2: 11.4, 3: 14.4}             # altura conforme o número de linhas
 y = 99
 caixas = []
 for tit, linhas, (fc, ec), sec in ETAPAS:
@@ -90,7 +91,7 @@ ax.text(xr + 1.2, (ya + yb) / 2, "100 repetições\ncom sementes\ndiferentes", f
         ha="left", va="center", color="#A8521B")
 
 # legenda
-ly = 3.4
+ly = 0.4
 for i, ((fc, ec), rot) in enumerate([(REAL, "Dados reais"), (SIMU, "Etapas da simulação"),
                                      (METO, "Etapas do método RTM")]):
     lx = 14 + i * 25
